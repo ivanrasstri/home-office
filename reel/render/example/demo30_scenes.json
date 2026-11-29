@@ -1,0 +1,101 @@
+{
+  "fps": 30,
+  "size": [1080, 1920],
+  "audio": "demo30_voice.wav",
+  "captions": {
+    "words_file": "demo30_words.json",
+    "highlight": ["Claude", "сплю", "шести тысяч", "разы", "сам"],
+    "max_words": 2,
+    "max_chars": 14
+  },
+  "transition": { "type": "card", "duration": 0.3 },
+  "sfx": { "hits": true, "clicks": true, "hit_gain": 0.45 },
+  "scenes": [
+    {
+      "template": "doc",
+      "duration": "@каждую",
+      "push_in": 0.04,
+      "params": {
+        "screen": "ночная смена",
+        "meta": "03:55",
+        "cps": 30,
+        "type_start": 0.15,
+        "blocks": [
+          { "tag": "Хук", "badge": "новый", "accent": true, "text": "Мой Claude работает в Instagram, пока я сплю." },
+          { "tag": "Структура", "lines": 3, "at": 0.4 },
+          { "tag": "Призыв", "lines": 2, "at": 0.6 }
+        ]
+      }
+    },
+    {
+      "template": "grid",
+      "duration": "@оставляет",
+      "push_in": 0.035,
+      "params": {
+        "screen": "Идеи",
+        "search": "ниша: ИИ · контент",
+        "counter": { "label": "роликов просмотрено", "from": 0, "to": 6267, "start": 0.2, "end": "@тысяч.end", "sub": "от 75 авторов" },
+        "phone": true,
+        "columns": 4,
+        "rows": 2,
+        "items_start": 0.25,
+        "stagger": 0.09,
+        "sticker": { "text": "Больше 6 000", "at": "@шести", "x": 430, "y": 505 }
+      }
+    },
+    {
+      "template": "table",
+      "duration": "@разбирает",
+      "push_in": 0.03,
+      "params": { "screen": "Отбор", "threshold": 3, "rows_start": 0.1, "stagger": 0.14, "select_at": "@разы",
+        "sticker": { "text": "В разы\nбольше", "at": "@разы", "x": 150, "y": 690, "rot": -6, "size": 40 } }
+    },
+    {
+      "template": "doc",
+      "duration": "@озвучивает",
+      "push_in": 0.03,
+      "params": {
+        "screen": "сценарий.md",
+        "meta": "пишет…",
+        "cps": 32,
+        "blocks": [
+          { "tag": "Хук", "badge": "из разбора", "accent": true, "text": "Пока я сплю, Claude находит залетевшие рилсы и пишет сценарий моими словами.", "at": "@кадр" },
+          { "tag": "Структура", "lines": 3, "at": 0.3 },
+          { "tag": "Текст", "lines": 3, "at": 0.45 },
+          { "tag": "Призыв", "lines": 2, "at": 0.6 }
+        ],
+        "side": { "label": "база разборов", "value": 668, "from": 114, "start": 0.2, "end": "@сценарий", "sub": "хитов разобрано",
+          "items": ["@officialwriteit", "@sanji.chien", "@theromanknox"] },
+        "sticker": { "text": "600+ хитов", "at": "@словами", "x": 790, "y": 1010, "rot": -4 }
+      }
+    },
+    {
+      "template": "timeline",
+      "duration": "@утром",
+      "push_in": 0.03,
+      "params": { "screen": "Монтаж · этот ролик", "meta": "{tc}", "thumbs_start": 0.1, "stagger": 0.18,
+        "sticker": { "text": "По словам", "at": "@словам", "x": 760, "y": 770, "rot": -3 } }
+    },
+    {
+      "template": "checklist",
+      "duration": "@за",
+      "push_in": 0.025,
+      "params": { "screen": "Сегодня", "meta": "03:55", "items_start": 0.05, "stagger": 0.12,
+        "button": { "label": "Выкладывай", "done": "Выложено ✓", "at": "@выложен" } }
+    },
+    {
+      "template": "stats",
+      "duration": 8.12,
+      "push_in": 0.04,
+      "params": {
+        "lines": [
+          { "value": 98, "from": 16, "label": "роликов", "size": 190, "start": "@девяносто", "end": "@роликов" },
+          { "value": 2061873, "from": 0, "label": "просмотра", "size": 118, "accent": true, "start": "@два", "end": "@просмотров.end" },
+          { "text": "за 30 дней · Instagram", "size": 50, "start": "@месяц" }
+        ],
+        "strip": { "start": 0.3, "speed": 60 },
+        "sticker": { "text": "Всё сам", "at": "@сам", "x": 800, "y": 1090, "rot": -4 }
+      }
+    }
+  ]
+}

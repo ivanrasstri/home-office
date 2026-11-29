@@ -1,0 +1,79 @@
+{
+  "fps": 30,
+  "size": [1080, 1920],
+  "audio": "test_voice.wav",
+  "captions": {
+    "words_file": "test_words.json",
+    "highlight": ["Claude", "шесть тысяч", "разы", "сам"],
+    "max_words": 2,
+    "max_chars": 14
+  },
+  "transition": { "type": "card", "duration": 0.3 },
+  "sfx": { "hits": true, "clicks": true, "hit_gain": 0.45 },
+  "scenes": [
+    {
+      "template": "grid",
+      "duration": "@оставляет",
+      "push_in": 0.035,
+      "params": {
+        "screen": "Идеи",
+        "search": "ниша: ИИ · контент",
+        "counter": { "label": "роликов просмотрено", "from": 0, "to": 6267, "start": 0.15, "end": "@тысяч.end", "sub": "от 75 авторов" },
+        "phone": true,
+        "columns": 4,
+        "rows": 2,
+        "items": ["179 тыс.", "2,3 млн", "1,5 млн", "811 тыс.", "174 тыс.", "410 тыс.", "95 тыс.", "1,3 млн"],
+        "items_start": 0.25,
+        "stagger": 0.07,
+        "sticker": { "text": "Больше 6 000", "at": "@шесть", "x": 430, "y": 505, "rot": -4 }
+      }
+    },
+    {
+      "template": "table",
+      "duration": "@озвучивает",
+      "push_in": 0.03,
+      "params": {
+        "screen": "Отбор",
+        "threshold": 3,
+        "rows_start": 0.1,
+        "stagger": 0.11,
+        "select_at": "@разы",
+        "sticker": { "text": "В разы\nбольше", "at": "@разы", "x": 150, "y": 690, "rot": -6, "size": 40 }
+      }
+    },
+    {
+      "template": "timeline",
+      "duration": "@а",
+      "push_in": 0.03,
+      "params": {
+        "screen": "Монтаж · этот ролик",
+        "meta": "{tc}",
+        "thumbs": "self",
+        "thumbs_start": 0.1,
+        "stagger": 0.16,
+        "sticker": { "text": "По словам", "at": "@словам", "x": 760, "y": 770, "rot": -3 }
+      }
+    },
+    {
+      "template": "checklist",
+      "duration": "end",
+      "push_in": 0.025,
+      "cursor": [
+        { "t": 0.1, "to": "item1", "dx": 230, "dy": 10 },
+        { "t": "@сам", "to": "button", "dx": 70, "dy": 8, "click": true },
+        { "t": 1.95, "to": "button", "dx": 200, "dy": 80 }
+      ],
+      "params": {
+        "screen": "Сегодня",
+        "meta": "03:55",
+        "items": ["Просмотрел 6 267 роликов", "Выбрал образец", "Разобрал по кадрам", "Написал сценарий", "Голос, анимация, субтитры"],
+        "items_start": 0.05,
+        "stagger": 0.13,
+        "field": { "label": "Тема:", "value": "выбрал я" },
+        "button": { "label": "Выкладывай", "done": "Готово ✓", "at": "@сам" },
+        "preview": "self",
+        "sticker": { "text": "Всё сам", "at": "@сам+0.12", "x": 800, "y": 300, "rot": -3 }
+      }
+    }
+  ]
+}

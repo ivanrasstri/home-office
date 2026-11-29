@@ -1,0 +1,693 @@
+{
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "audio": "voice.wav",
+  "captions": {
+    "words_file": "words.json",
+    "highlight": [
+      "Claude",
+      "сплю",
+      "ночью",
+      "бесплатн*",
+      "лишний",
+      "сам",
+      "ноль рублей"
+    ],
+    "max_words": 2,
+    "max_chars": 14,
+    "lead": 0.1,
+    "chunker": "smart",
+    "keep": [
+      "Hugging Face"
+    ]
+  },
+  "transition": {
+    "type": "card",
+    "duration": 0.3
+  },
+  "sfx": {
+    "hits": true,
+    "clicks": true,
+    "hit_gain": 0.13,
+    "click_gain": 0.2
+  },
+  "extra_templates": [
+    "templates/demo_common.js",
+    "templates/tpl_night.js",
+    "templates/tpl_board.js",
+    "templates/tpl_shots.js",
+    "templates/tpl_quota.js",
+    "templates/tpl_wan.js",
+    "templates/tpl_check.js",
+    "templates/tpl_versions.js",
+    "templates/tpl_morning.js",
+    "templates/tpl_cta.js"
+  ],
+  "scenes": [
+    {
+      "template": "night",
+      "duration": "@Раскадровка",
+      "push_in": {
+        "from": 1,
+        "to": 1.16,
+        "origin": [
+          382,
+          810
+        ],
+        "ease": "in"
+      },
+      "params": {
+        "title": "аниматик-система",
+        "logo": "А",
+        "screen": "ночь",
+        "meta": "",
+        "headline": "АНИМАТИК ЗА НОЧЬ",
+        "headline_at": 0.1,
+        "headline_cps": 20,
+        "headline_out_at": "@Смотри",
+        "headline_y": 228,
+        "headline_size": 60,
+        "time": "01:12",
+        "day": "ночная смена",
+        "phone_at": -0.2,
+        "notif_at": "@сплю",
+        "notif_title": "Claude",
+        "notif_text": "Ночная смена: собираю аниматик",
+        "screen_at": "@собирает",
+        "lines_start": "@рекламный",
+        "cps": 36,
+        "line_gap": 0.08,
+        "thumbs_at": "@аниматик+0.15",
+        "thumbs": [
+          "assets/sb_01.svg",
+          "assets/sb_02.svg",
+          "assets/sb_03.svg",
+          "assets/sb_04.svg",
+          "assets/sb_05.svg",
+          "assets/sb_06.svg",
+          "assets/sb_07.svg",
+          "assets/sb_08.svg",
+          "assets/sb_09.svg"
+        ],
+        "lines": [
+          {
+            "text": "ночная смена · 01:12",
+            "accent": true
+          },
+          {
+            "text": "раскадровка.fig: 9 кадров",
+            "ok": true
+          },
+          {
+            "text": "квота GPU обновлена",
+            "ok": true
+          },
+          {
+            "text": "собираю аниматик"
+          }
+        ]
+      }
+    },
+    {
+      "template": "board",
+      "duration": "@пишет",
+      "push_in": 0.035,
+      "params": {
+        "title": "аниматик-система",
+        "logo": "А",
+        "screen": "Раскадровка",
+        "meta": "из Figma",
+        "file": "раскадровка.fig",
+        "file_sub": "Figma · 9 кадров",
+        "items_start": 0.08,
+        "stagger": 0.06,
+        "cut_at": "@режет",
+        "cut_stagger": 0.07,
+        "counter_label": "шотов",
+        "items": [
+          {
+            "image": "assets/sb_01.svg",
+            "name": "общий план"
+          },
+          {
+            "image": "assets/sb_02.svg",
+            "name": "тоннель"
+          },
+          {
+            "image": "assets/sb_03.svg",
+            "name": "проезд"
+          },
+          {
+            "image": "assets/sb_04.svg",
+            "name": "сумка"
+          },
+          {
+            "image": "assets/sb_05.svg",
+            "name": "переход"
+          },
+          {
+            "image": "assets/sb_06.svg",
+            "name": "экран"
+          },
+          {
+            "image": "assets/sb_07.svg",
+            "name": "облёт"
+          },
+          {
+            "image": "assets/sb_08.svg",
+            "name": "деталь"
+          },
+          {
+            "image": "assets/sb_09.svg",
+            "name": "пэкшот"
+          }
+        ],
+        "sticker": {
+          "text": "9 шотов",
+          "at": "@шоты",
+          "x": 822,
+          "y": 566,
+          "rot": -5
+        }
+      }
+    },
+    {
+      "template": "shots",
+      "duration": "@Почему",
+      "push_in": 0.03,
+      "params": {
+        "title": "аниматик-система",
+        "logo": "А",
+        "screen": "Шоты",
+        "meta": "пишет промпты…",
+        "meta_after": "очередь на ночь",
+        "rows_start": 0.03,
+        "stagger": 0.035,
+        "type_at": 0.12,
+        "type_stagger": 0.19,
+        "cps": 64,
+        "wan_at": "@Wan",
+        "ltx_at": "@LTX",
+        "none_at": 0.3,
+        "footer": "Hugging Face · бесплатные демки · ночью",
+        "footer_at": "@Hugging",
+        "rows": [
+          {
+            "n": "01",
+            "name": "Общий план",
+            "kind": "ltx",
+            "prompt": "медленный наезд, огни города мерцают",
+            "thumb": "assets/sb_01.svg"
+          },
+          {
+            "n": "02",
+            "name": "Тоннель",
+            "kind": "wan",
+            "prompt": "пролёт по тоннелю: от входа к свету",
+            "thumb": "assets/sb_02.svg"
+          },
+          {
+            "n": "03",
+            "name": "Проезд",
+            "kind": "wan",
+            "prompt": "проезд слева направо, свет скользит",
+            "thumb": "assets/sb_03.svg"
+          },
+          {
+            "n": "04",
+            "name": "Сумка",
+            "kind": "ltx",
+            "prompt": "сумка крупно, лёгкое покачивание, крышка закрыта",
+            "thumb": "assets/sb_04.svg"
+          },
+          {
+            "n": "05",
+            "name": "Переход",
+            "kind": "wan",
+            "prompt": "дверь открывается, тёплый свет",
+            "thumb": "assets/sb_05.svg"
+          },
+          {
+            "n": "06",
+            "name": "Экран",
+            "kind": "none",
+            "prompt": "кадр из раскадровки",
+            "thumb": "assets/sb_06.svg"
+          },
+          {
+            "n": "07",
+            "name": "Облёт",
+            "kind": "ltx",
+            "prompt": "камера облетает объект по дуге",
+            "thumb": "assets/sb_07.svg"
+          },
+          {
+            "n": "08",
+            "name": "Деталь",
+            "kind": "none",
+            "prompt": "кадр из раскадровки",
+            "thumb": "assets/sb_08.svg"
+          },
+          {
+            "n": "09",
+            "name": "Пэкшот",
+            "kind": "none",
+            "prompt": "кадр из раскадровки",
+            "thumb": "assets/sb_09.svg"
+          }
+        ]
+      }
+    },
+    {
+      "template": "quota",
+      "duration": "@Wan#2",
+      "push_in": 0.035,
+      "params": {
+        "title": "аниматик-система",
+        "logo": "А",
+        "screen": "GPU",
+        "label": "Hugging Face · бесплатная квота GPU",
+        "clock_from": "18:40",
+        "clock_to": "23:55",
+        "refill_at": "@обновляется",
+        "refill_dur": 0.8,
+        "hit": false,
+        "stagger": 0.13,
+        "queue": [
+          {
+            "n": "02",
+            "kind": "wan"
+          },
+          {
+            "n": "01",
+            "kind": "ltx"
+          },
+          {
+            "n": "03",
+            "kind": "wan"
+          },
+          {
+            "n": "04",
+            "kind": "ltx"
+          },
+          {
+            "n": "05",
+            "kind": "wan"
+          },
+          {
+            "n": "07",
+            "kind": "ltx"
+          }
+        ],
+        "sticker": {
+          "text": "бесплатно",
+          "at": "@бесплатная",
+          "x": 840,
+          "y": 372,
+          "rot": -5
+        }
+      }
+    },
+    {
+      "template": "wan",
+      "duration": "@Потом",
+      "push_in": 0.035,
+      "params": {
+        "title": "аниматик-система",
+        "logo": "А",
+        "screen": "Wan 2.2 · шот 02",
+        "meta": "переход",
+        "first": "assets/wan_first.svg",
+        "last": "assets/wan_last.svg",
+        "frames": [
+          "assets/wan_1.svg",
+          "assets/wan_2.svg",
+          "assets/wan_3.svg",
+          "assets/wan_4.svg",
+          "assets/wan_5.svg",
+          "assets/wan_6.svg"
+        ],
+        "first_at": "@первого",
+        "last_at": "@последнему",
+        "gen_start": "@переход",
+        "gen_end": "@последнему+0.35"
+      }
+    },
+    {
+      "template": "check",
+      "duration": "@И",
+      "push_in": 0.04,
+      "params": {
+        "title": "аниматик-система",
+        "logo": "А",
+        "screen": "Проверка",
+        "meta": "по кадрам",
+        "regen_at": "@Такие",
+        "regen_step": 0.09,
+        "done_at": "@сам",
+        "clips": [
+          {
+            "title": "шот 02 · тоннель",
+            "kind": "wan",
+            "scan_start": 0.3,
+            "frames": [
+              "assets/tun_1.svg",
+              "assets/tun_2.svg",
+              "assets/tun_3.svg",
+              "assets/tun_4.svg",
+              "assets/tun_5.svg",
+              "assets/tun_6.svg"
+            ],
+            "fixed": [
+              "assets/tunfix_1.svg",
+              "assets/tunfix_2.svg",
+              "assets/tunfix_3.svg",
+              "assets/tunfix_4.svg",
+              "assets/tunfix_5.svg",
+              "assets/tunfix_6.svg"
+            ],
+            "defect": {
+              "frames": [
+                2,
+                3,
+                4
+              ],
+              "show": 3,
+              "at": "@лишний",
+              "x": 0.6875,
+              "y": 0.6667,
+              "r": 0.0664,
+              "label": "лишний объект",
+              "side": "left"
+            }
+          },
+          {
+            "title": "шот 04 · сумка доставки",
+            "kind": "ltx",
+            "scan_start": "@Крышка",
+            "frames": [
+              "assets/bag_1.svg",
+              "assets/bag_2.svg",
+              "assets/bag_3.svg",
+              "assets/bag_4.svg",
+              "assets/bag_5.svg",
+              "assets/bag_6.svg"
+            ],
+            "fixed": [
+              "assets/bagfix_1.svg",
+              "assets/bagfix_2.svg",
+              "assets/bagfix_3.svg",
+              "assets/bagfix_4.svg",
+              "assets/bagfix_5.svg",
+              "assets/bagfix_6.svg"
+            ],
+            "defect": {
+              "frames": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "show": 4,
+              "at": "@взлетает",
+              "x": 0.4917,
+              "y": 0.2963,
+              "r": 0.1875,
+              "rx": 1.1,
+              "ry": 0.45,
+              "label": "крышка улетает",
+              "side": "bottom"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "template": "versions",
+      "duration": "@Девять",
+      "push_in": 0.03,
+      "params": {
+        "title": "аниматик-система",
+        "logo": "А",
+        "screen": "Монтаж",
+        "meta": "{tc}",
+        "clips_start": 0.04,
+        "stagger": 0.028,
+        "sweep": [
+          0.3,
+          1.75
+        ],
+        "done_at": "@ролика",
+        "tracks": [
+          {
+            "label": "Версия 1",
+            "sub": "9 шотов",
+            "clips": [
+              {
+                "image": "assets/rn_01.svg",
+                "n": "01",
+                "w": 1.1
+              },
+              {
+                "image": "assets/rn_02.svg",
+                "n": "02",
+                "w": 1.4
+              },
+              {
+                "image": "assets/rn_03.svg",
+                "n": "03",
+                "w": 1
+              },
+              {
+                "image": "assets/rn_04.svg",
+                "n": "04",
+                "w": 1.2
+              },
+              {
+                "image": "assets/rn_05.svg",
+                "n": "05",
+                "w": 1
+              },
+              {
+                "image": "assets/rn_06.svg",
+                "n": "06",
+                "w": 0.8
+              },
+              {
+                "image": "assets/rn_07.svg",
+                "n": "07",
+                "w": 1.1
+              },
+              {
+                "image": "assets/rn_08.svg",
+                "n": "08",
+                "w": 0.8
+              },
+              {
+                "image": "assets/rn_09.svg",
+                "n": "09",
+                "w": 1
+              }
+            ]
+          },
+          {
+            "label": "Версия 2",
+            "sub": "6 шотов",
+            "clips": [
+              {
+                "image": "assets/rn_02.svg",
+                "n": "02",
+                "w": 1.3
+              },
+              {
+                "image": "assets/rn_04.svg",
+                "n": "04",
+                "w": 1
+              },
+              {
+                "image": "assets/rn_03.svg",
+                "n": "03",
+                "w": 1
+              },
+              {
+                "image": "assets/rn_07.svg",
+                "n": "07",
+                "w": 1.1
+              },
+              {
+                "image": "assets/rn_05.svg",
+                "n": "05",
+                "w": 1
+              },
+              {
+                "image": "assets/rn_09.svg",
+                "n": "09",
+                "w": 0.9
+              }
+            ]
+          }
+        ],
+        "sticker": {
+          "text": "2 версии",
+          "at": "@две",
+          "x": 880,
+          "y": 420,
+          "rot": -5
+        }
+      }
+    },
+    {
+      "template": "stats",
+      "duration": "@А",
+      "push_in": 0.04,
+      "transition": {
+        "type": "blur",
+        "duration": 0.3
+      },
+      "params": {
+        "x": 84,
+        "y": 300,
+        "lines": [
+          {
+            "value": 9,
+            "from": 0,
+            "label": "шотов",
+            "size": 210,
+            "start": "@Девять",
+            "end": "@шотов.end"
+          },
+          {
+            "value": 6,
+            "from": 0,
+            "label": "из них — нейросеть",
+            "size": 130,
+            "start": "@шесть",
+            "end": "@нейросеть"
+          },
+          {
+            "value": 0,
+            "from": 0,
+            "label": "₽ потрачено",
+            "size": 170,
+            "accent": true,
+            "start": "@ноль",
+            "end": "@ноль+0.1"
+          }
+        ],
+        "strip": {
+          "y": 930,
+          "h": 196,
+          "aspect": 1.7778,
+          "speed": 70,
+          "start": 0.15,
+          "stagger": 0.06,
+          "items": [
+            {
+              "image": "assets/rn_01.svg",
+              "label": "LTX"
+            },
+            {
+              "image": "assets/rn_02.svg",
+              "label": "Wan"
+            },
+            {
+              "image": "assets/rn_03.svg",
+              "label": "Wan"
+            },
+            {
+              "image": "assets/rn_04.svg",
+              "label": "LTX"
+            },
+            {
+              "image": "assets/rn_05.svg",
+              "label": "Wan"
+            },
+            {
+              "image": "assets/rn_06.svg",
+              "label": "без ИИ"
+            },
+            {
+              "image": "assets/rn_07.svg",
+              "label": "LTX"
+            },
+            {
+              "image": "assets/rn_08.svg",
+              "label": "без ИИ"
+            },
+            {
+              "image": "assets/rn_09.svg",
+              "label": "без ИИ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "morning",
+      "duration": "@Напиши",
+      "push_in": 0.03,
+      "params": {
+        "title": "аниматик-система",
+        "logo": "А",
+        "screen": "Утро",
+        "meta": "",
+        "player": {
+          "image": "assets/rn_02.svg",
+          "kicker": "готово к утру",
+          "title": "Аниматик",
+          "sub": "9 шотов · 6 из них ИИ",
+          "versions": [
+            "версия 1",
+            "версия 2"
+          ]
+        },
+        "items_start": 0.06,
+        "stagger": 0.12,
+        "items": [
+          "Раскадровка → 9 шотов",
+          "Промпт для каждого шота",
+          "Генерация ночью: 6 шотов",
+          "Проверка по кадрам, брак переделан",
+          "Две версии ролика"
+        ],
+        "button": {
+          "label": "Отправить в чат",
+          "done": "Готово ✓",
+          "at": "@аниматик#2"
+        },
+        "push": {
+          "title": "Claude",
+          "text": "Аниматик готов: 2 версии ✓",
+          "at": "@ждёт",
+          "y": 236
+        }
+      }
+    },
+    {
+      "template": "cta",
+      "duration": "@устроено.end+1.0",
+      "transition": {
+        "type": "slide",
+        "duration": 0.32
+      },
+      "params": {
+        "word": "аниматик",
+        "type_start": "@аниматик#3",
+        "type_end": "@аниматик#3.end",
+        "send_at": "@аниматик#3.end+0.1",
+        "card_at": "@расскажу",
+        "card": {
+          "chip": "АНИМАТИК →",
+          "l1": "КАК ЭТО",
+          "l2": "УСТРОЕНО",
+          "l3": "за одну ночь",
+          "from": "Автор",
+          "msg": "Лови, как и обещал"
+        }
+      }
+    }
+  ]
+}

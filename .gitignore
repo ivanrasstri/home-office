@@ -19,3 +19,11 @@ designer/tunnel3d/cfg_*.json
 designer/tunnel3d/q_*
 designer/tunnel3d/quick_sheet*.png
 designer/tunnel3d/*.blend1
+
+# reel: видео, звук, картинки, модели и рабочие файлы не храним
+reel/**/*.mp4
+reel/**/*.wav
+reel/**/*.png
+reel/**/work/
+reel/tts/models/
+reel/demo/assets/
