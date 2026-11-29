@@ -27,3 +27,10 @@ reel/**/*.png
 reel/**/work/
 reel/tts/models/
 reel/demo/assets/
+
+# служебные папки дизайн-скиллов (снапшоты, профили Chrome, логи консоли — могут содержать куки)
+.taste-skill/
+.playwright-cli/
+.playwright/
+.impeccable/*
+!.impeccable/config.json

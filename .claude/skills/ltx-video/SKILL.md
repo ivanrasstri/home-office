@@ -1,6 +1,6 @@
 ---
 name: ltx-video
-description: Видео со звуком через LTX-2.5 (Lightricks): ролик из текста, оживление кадра (раскадровка, рендер, макет), переход между двумя кадрами, клип под трек. Use when the user asks to make a video, animatic, motion test or clip, «оживи кадр», «сделай видео/анимацию из картинки», «сними ролик», or mentions LTX.
+description: "Видео со звуком через LTX-2.5 (Lightricks): ролик из текста, оживление кадра (раскадровка, рендер, макет), переход между двумя кадрами, клип под трек. Use when the user asks to make a video, animatic, motion test or clip, «оживи кадр», «сделай видео/анимацию из картинки», «сними ролик», or mentions LTX. Не для анимации интерфейса на сайте (hover, переходы, появление блоков) — это скилл animate."
 ---
 
 # Видео LTX-2.5
