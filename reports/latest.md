@@ -1,64 +1,32 @@
-# Подборка вакансий — 2026-12-02 01:38 UTC
+# Подборка вакансий — 2026-12-03 06:36 UTC
 
-Всего просмотрено: **237**. Новых подходящих: **7**.
+Всего просмотрено: **246**. Новых подходящих: **3**.
 
 > **Как откликнуться:** скопируй `ID` нужной вакансии и запусти workflow
 > **Actions → Apply to job → Run workflow**, вставив ID в поле `job_ids`
 > (можно несколько через запятую). Бот точечно подготовит письмо и
 > адаптированное резюме в папке `applications/`.
 
-## 1. 🔹 Lead Creative Producer 🔹 Creative Producer Ruby Labs is a leading tech company that creates and operates innovative co — @forproducer  ·  52/100
+## 1. Creative Producer Linear is a technology company and the namesake product development system (issue tracker and project  — @forproducer  ·  52/100
 _telegram_
 
-- 🆔 `faca1c216ddd997a`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://t.me/forproducer/2079
+- 🆔 `0a1a177aa4ea8272`  ← вставь в Apply to job, чтобы откликнуться
+- 🔗 https://t.me/forproducer/2080
 - Почему подходит: совпадение в названии: producer, creative; доп. сигналы: ai; удалёнка
-- 🔹 Lead Creative Producer 🔹 Creative Producer Ruby Labs is a leading tech company that creates and operates innovative consumer products across health, education, and entertainment industries. Remote work (within ±4 hours of CET).
+- Creative Producer Linear is a technology company and the namesake product development system (issue tracker and project management platform) built for modern product teams and AI agents. Remote work (Europe, North America). Job description.
 
-## 2. 💫 #кандидат Chief Creative Officer | Creative Director | Head of Creative • 15+ лет работы с глобальными брендами в FMCG — @rfoundersjobs  ·  42/100
+## 2. Резюме: Project Manager 👩‍💻 Шатеева Анна Ник tg: @anshateeva Телефон: +7-920-284-75-36 Email: anna — @digital_jobster  ·  36/100
 _telegram_
 
-- 🆔 `4470c4cdb3eb398f`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://t.me/rfoundersjobs/835
-- Почему подходит: совпадение в названии: creative; совпадение в описании: креатив; доп. сигналы: маркетинг, бренд, ии, ai
-- 💫 #кандидат Chief Creative Officer | Creative Director | Head of Creative • 15+ лет работы с глобальными брендами в FMCG, luxury, tech и automotive: LVMH, PepsiCo, Reckitt, Nestlé, Hyundai. • WPP: 25+ запусков глобальных технологических продуктов. Переводила сложные инновации на человеческий язык дл…
+- 🆔 `4f4d08d58c103ac1`  ← вставь в Apply to job, чтобы откликнуться
+- 🔗 https://t.me/digital_jobster/6713
+- Почему подходит: совпадение в названии: project manager; доп. сигналы: ии, ai; удалёнка
+- Резюме: Project Manager 👩‍💻 Шатеева Анна Ник tg: @anshateeva Телефон: +7-920-284-75-36 Email: anna.shateevaa@yandex.ru Возраст : 34 Формат/Локация: Гибрид; Удаленка - Орёл Менеджер проектов, более 9 лет профессионального опыта на стыке инженерии, производства и организации проектной деятельности. Ум…
 
-## 3. Senior Project Manager, Market Research (Remote) — M3USA  ·  28/100
-_remoteok · US Only_
-
-- 🆔 `f231d431e584bbe1`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://remoteOK.com/remote-jobs/remote-senior-project-manager-market-research-remote-m3usa-1138351
-- Почему подходит: совпадение в названии: project manager; удалёнка
-- Company Description M3 USA is at the forefront of healthcare innovation, offering digital solutions across healthcare, life sciences, pharmaceuticals, and more. Since our inception in 2000, weâve seen remarkable growth, fueled by our mission to utilize the internet for a healthier world and more e…
-
-## 4. Project Manager (Oncology/Neurology) — Ergomed  ·  28/100
+## 3. HR Operations Manager & Austria Trade Law Representative — Justworks  ·  28/100
 _weworkremotely · Remote_
 
-- 🆔 `dfc1050c47b1fca5`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://weworkremotely.com/remote-jobs/ergomed-project-manager-oncology-neurology
-- Почему подходит: совпадение в названии: project manager; удалёнка
-- Headquarters: Raleigh, NC, United States Company Description Medicine moves forward here. So will you.&nbsp; Ergomed is a specialist clinical research organization focused on rare disease and select oncology indications. We focus on the most complex trials, the studies where experience, judgement, a…
-
-## 5. Project Manager, Business Transformation — Apryse  ·  28/100
-_weworkremotely · Remote_
-
-- 🆔 `10e8d2c04192cdd8`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://weworkremotely.com/remote-jobs/apryse-project-manager-business-transformation
-- Почему подходит: совпадение в названии: project manager; удалёнка
-- Headquarters: North Carolina The Role: The Project Manager, Business Transformation is a hands-on execution leader responsible for driving assigned cross-functional transformation initiatives from planning through implementation, stabilization, and outcome validation. &nbsp; Reporting to the Senior …
-
-## 6. Video Producer, Customer Stories Cognition is an AI company, known primarily as the developer of the autonomous AI agent — @forproducer  ·  28/100
-_telegram_
-
-- 🆔 `5fc85826aaca2794`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://t.me/forproducer/2078
-- Почему подходит: совпадение в названии: producer; доп. сигналы: design, ai
-- Video Producer, Customer Stories Cognition is an AI company, known primarily as the developer of the autonomous AI agent Devin, designed for writing, debugging code, and automating software development tasks. More details in Nicholas Schröder's post on LinkedIn .
-
-## 7. Senior HR Business Partner в Movavi 📍 Remote 💎 3+ года опыта 🚀 Фаундеры — Сергей Павлишин Movavi — компания-разработчик  — @zarubezhom_jobs  ·  26/100
-_telegram_
-
-- 🆔 `008660a3d3eca634`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://t.me/zarubezhom_jobs/4451
-- Почему подходит: совпадение в описании: project manager; доп. сигналы: marketing, brand, ии; удалёнка
-- Senior HR Business Partner в Movavi 📍 Remote 💎 3+ года опыта 🚀 Фаундеры — Сергей Павлишин Movavi — компания-разработчик мультимедийного ПО, самый известный продукт — видеоредактор Movavi Video Editor Размер компании — 10k+ | 70M+ пользователей Узнать подробнее и откликнуться: тут 🤝 Больше вакансий H…
+- 🆔 `96a90c74eee5fe96`  ← вставь в Apply to job, чтобы откликнуться
+- 🔗 https://weworkremotely.com/remote-jobs/justworks-hr-operations-manager-austria-trade-law-representative
+- Почему подходит: совпадение в названии: operations manager; удалёнка
+- Headquarters: Remote - International Who We Are At Justworks, you’ll enjoy a welcoming and casual environment, great benefits, wellness program offerings, company retreats, and the ability to interact with and learn from leaders in the startup community. We work hard and care about our most prized a…
