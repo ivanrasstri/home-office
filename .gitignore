@@ -34,3 +34,12 @@ reel/demo/assets/
 .playwright/
 .impeccable/*
 !.impeccable/config.json
+
+# reel/beer: музейные картинки, кадры, модель глубины, шрифт и рендеры собираются пайплайном
+reel/beer/img/
+reel/beer/plates/
+reel/beer/models/
+reel/beer/fonts/
+reel/beer/out/
+reel/beer/dl/
+reel/beer/*.jpg

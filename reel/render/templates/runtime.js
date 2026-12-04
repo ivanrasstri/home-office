@@ -284,6 +284,7 @@
     await loadFonts();
     await bakeRoom(spec.background || {});
     buildScenes(spec);
+    if (R.pending && R.pending.length) await Promise.all(R.pending);  /* async template setup (fonts etc.) */
     await waitImages();
     measureAnchors();
     buildPaths();

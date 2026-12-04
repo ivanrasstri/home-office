@@ -160,7 +160,7 @@ function collectSelf(rt) {
   return req;
 }
 
-const CHROME_ARGS = ['--force-color-profile=srgb', '--disable-checker-imaging', '--font-render-hinting=none', '--hide-scrollbars', '--disable-lcd-text', '--mute-audio'];
+const CHROME_ARGS = ['--force-color-profile=srgb', '--disable-checker-imaging', '--font-render-hinting=none', '--hide-scrollbars', '--disable-lcd-text', '--mute-audio', '--allow-file-access-from-files'];
 
 function writeStage(work, extra) {
   const tdir = path.join(HERE, 'templates');
