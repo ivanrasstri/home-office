@@ -25,7 +25,10 @@ in vec2 vUv; out vec4 o;
 uniform sampler2D tA, dA, tB, dB;
 uniform float uT, uMix, uSeed; uniform int uTrans; uniform vec2 uRes;
 uniform vec4 uCam[2], uPar[2], uGrade[2], uSpot[2], uFx1[2], uFx2[2], uCells[2], uFillA[2], uFillB[2], uLoc[2], uFx3[2];
+uniform vec4 uVhs, uVhs2; uniform vec2 uMB;
+vec2 gCA = vec2(0.);
 const vec3 LU = vec3(.2126, .7152, .0722);
+float ih(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
@@ -61,8 +64,14 @@ vec3 shot(int k, vec2 p){
     uv += off * f2.z * .0022 * m;
   }
   if (f1.x > 0.) uv += vec2(sin(uv.y * 60. + lt * 9.), cos(uv.x * 50. + lt * 7.)) * .0006 * f1.x;  /* heat shimmer */
-  vec2 ca = (p - .5) * .0022;
-  vec3 c = vec3(T(k, uv + ca).r, T(k, uv).g, T(k, uv - ca).b);
+  vec2 ca = (p - .5) * .0022 + gCA;
+  vec2 mb = k == 0 ? uMB : vec2(0.);
+  vec3 c;
+  if (dot(mb, mb) > 1e-7){
+    c = vec3(0.);
+    for (int i = 0; i < 5; i++){ vec2 q = uv + mb * (float(i) / 4. - .5); c += vec3(T(k, q + ca).r, T(k, q).g, T(k, q - ca).b); }
+    c /= 5.;
+  } else c = vec3(T(k, uv + ca).r, T(k, uv).g, T(k, uv - ca).b);
   /* liquid fill (golden lager rising in a glass) */
   vec4 fa = uFillA[k], fb = uFillB[k];
   if (fa.w > 0.){
@@ -190,6 +199,26 @@ float rays(vec2 p, vec2 Lp, float t){
 void main(){
   vec2 p = vUv;
   float e = uMix; bool tr = e < 1.;
+  /* VHS: line jitter, tracking band, head switching, glitch blocks, rewind bars */
+  float vA = uVhs.x, gl = uVhs.y + (tr && uTrans == 4 ? sin(3.14159 * e) * 1.2 : 0.), rew = uVhs2.x;
+  float line = floor(p.y * 360.), tf = floor(uT * 30.), jit = 0.;
+  float tb = fract(uT * .11) * 1.6 - .3, band = exp(-pow((p.y - tb) * 22., 2.));
+  if (vA > 0.){
+    jit += (ih(vec2(line, tf)) - .5) * .0016 * vA;
+    jit += band * vA * (ih(vec2(line, tf + 7.)) - .5) * .012;
+    jit += smoothstep(.972, .995, p.y) * (.012 + .008 * sin(p.y * 900. + uT * 50.)) * vA;
+  }
+  if (gl > 0.){
+    float blk = floor(p.y * 22. + ih(vec2(tf, 3.)) * 7.);
+    if (ih(vec2(blk, tf)) < gl * .45) jit += (ih(vec2(blk, tf + 1.)) - .5) * .16 * gl;
+    jit += sin(p.y * 40. + uT * 60.) * .004 * gl;
+  }
+  if (rew > 0.){
+    for (int i = 0; i < 3; i++){ float yb = fract(uT * (1.3 + .4 * float(i)) + float(i) * .37); jit += exp(-pow((p.y - yb) * 40., 2.)) * (ih(vec2(line, tf + float(i))) - .5) * .09 * rew; }
+    jit += (ih(vec2(floor(p.y * 90.), tf)) - .5) * .006 * rew;
+  }
+  p.x += jit;
+  gCA = vec2(.0028 * vA + .018 * gl + .006 * rew, 0.);
   float w = tr ? (uTrans == 1 ? smoothstep(.2, .85, e) : uTrans == 2 ? smoothstep(.25, .7, e) : e) : 1.;
   vec4 fA = uFx1[0], fB = uFx1[1];
   vec4 f1 = tr ? mix(fB, fA, w) : fA;
@@ -226,6 +255,9 @@ void main(){
       col = mix(Bc, A, m);
       float edgeG = smoothstep(th - .07, th - .02, 1. - n) * (1. - smoothstep(th - .02, th + .02, 1. - n));
       col += vec3(1., .7, .28) * edgeG * 1.1;
+    } else if (uTrans == 4){     /* glitch: blocks switch to the new shot at random moments */
+      float h = ih(vec2(floor(vUv.y * 16.), floor(uT * 24.)));
+      col = e > .15 + .7 * h ? A : Bc;
     } else col = A;
   }
   /* bubbles: dark rim + specular */
@@ -243,7 +275,24 @@ void main(){
   if (top > 0.) col *= 1. - top * .72 * smoothstep(.42, .0, p.y);
   col = col / (1. + col * .18) * 1.1;  /* soft shoulder */
   float gr = hash(p * uRes + fract(uT * 7.31) * 113.) - .5;
-  col += gr * .05 * (.6 + .4 * (1. - dot(col, LU)));
+  col += gr * (.05 + .03 * vA) * (.6 + .4 * (1. - dot(col, LU)));
+  if (vA > 0.){                 /* tape: milky blacks, softer colour, scanlines, tracking noise, head-switch strip */
+    col = mix(col, vec3(dot(col, LU)), .1 * vA);
+    col = col * (1. - .1 * vA) + vec3(.04, .035, .05) * vA;
+    col *= 1. - .06 * vA * (.5 + .5 * sin(vUv.y * uRes.y * 1.0472));
+    col += band * hash(vUv * uRes + uT) * .12 * vA;
+    col = mix(col, vec3(hash(vUv * uRes + uT * 3.)) * .8, smoothstep(.972, .995, vUv.y) * .5 * vA);
+  }
+  float rowN = ih(vec2(floor(vUv.y * uRes.y / 2.), tf + 17.));
+  if (rowN < gl * .02 + rew * .03 + vA * .0015) col += step(.45, ih(vec2(floor(vUv.x * 12. + rowN * 50.), tf))) * .45;
+  float dr = uVhs.z;
+  if (dr > 0.){                 /* drama: desaturate, crush the edges */
+    col = mix(col, vec3(dot(col, LU)) * vec3(1.02, .98, .9), dr * .9);
+    col *= 1. - dr * .55 * smoothstep(.15, .75, length((vUv - .5) * vec2(1., 1.6)));
+    col = (col - .5) * (1. + .25 * dr) + .5;
+  }
+  col += uVhs2.w;
+  if (uVhs.w > 0.) col = mix(col, vec3(.06, .14, .78) + (hash(vUv * uRes + uT) - .5) * .035 + band * .03, uVhs.w);   /* VCR blue screen */
   o = vec4(clamp(col, 0., 1.), 1.);
 }`;
 
@@ -267,7 +316,7 @@ void main(){
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = {};
-    for (const n of ['tA', 'dA', 'tB', 'dB', 'uT', 'uMix', 'uSeed', 'uTrans', 'uRes', 'uCam', 'uPar', 'uGrade', 'uSpot', 'uFx1', 'uFx2', 'uFx3', 'uCells', 'uFillA', 'uFillB', 'uLoc'])
+    for (const n of ['tA', 'dA', 'tB', 'dB', 'uT', 'uMix', 'uSeed', 'uTrans', 'uRes', 'uCam', 'uPar', 'uGrade', 'uSpot', 'uFx1', 'uFx2', 'uFx3', 'uCells', 'uFillA', 'uFillB', 'uLoc', 'uVhs', 'uVhs2', 'uMB'])
       U[n] = gl.getUniformLocation(prog, n);
     gl.uniform1i(U.tA, 0); gl.uniform1i(U.dA, 1); gl.uniform1i(U.tB, 2); gl.uniform1i(U.dB, 3);
     gl.uniform2f(U.uRes, W, H);
@@ -327,6 +376,51 @@ void main(){
 .art-title .b { font: 500 250px/1 'BeerSerif', Georgia, serif; font-variant-numeric: lining-nums; white-space: nowrap; text-shadow: 0 6px 40px rgba(0,0,0,.6); }
 .art-title .s { font: italic 500 72px/1 'BeerSerif', Georgia, serif; color: #F4C66A; margin-top: 4px; text-shadow: 0 4px 24px rgba(0,0,0,.8); }
 `;
+    if (p.vhs) css.textContent += `
+:root { --cap-text: #FFE94A; --cap-dim: #FFE94A; --cap-hl: #FFE94A; --cap-hl-dim: #FFE94A; }
+#captions .cap-pill { font: 800 62px/1.1 'Onest', sans-serif; letter-spacing: .005em; padding: 0 12px; }
+#captions .cap-pill.noplate { text-shadow: 3px 0 0 #000, -3px 0 0 #000, 0 3px 0 #000, 0 -3px 0 #000, 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0 6px 14px rgba(0,0,0,.7); }
+.vhs .art-lab { left: 70px; top: 214px; }
+.vhs .art-era { font: 700 30px/1 'JetBrains Mono', monospace; letter-spacing: .06em; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,.55), 3px 3px 0 rgba(0,0,0,.55); }
+.vhs .art-num { font: 700 112px/1 'JetBrains Mono', monospace; letter-spacing: -.02em; margin-top: 8px; color: #fff; text-shadow: 0 0 14px rgba(255,255,255,.5), 4px 4px 0 rgba(0,0,0,.6); }
+.vhs .art-rule, .vhs .art-rail { display: none; }
+.vhs .art-place { font: 700 34px/1.15 'JetBrains Mono', monospace; text-transform: uppercase; color: #fff; margin-top: 10px; text-shadow: 0 0 10px rgba(255,255,255,.45), 3px 3px 0 rgba(0,0,0,.6); }
+.vhs .art-mus { top: 1668px; left: 70px; right: 180px; font: 500 21px/1.3 'JetBrains Mono', monospace; color: rgba(255,255,255,.7); text-shadow: 2px 2px 0 rgba(0,0,0,.8); }
+.vhs .art-mus .m2 { font: 500 17px/1.4 'JetBrains Mono', monospace; letter-spacing: .08em; color: rgba(255,255,255,.5); margin-top: 4px; }
+.vhs .art-mus:before { display: none; }
+.vhs .art-list { left: 70px; top: 560px; font: 800 66px/1.18 'Onest', sans-serif; color: #fff; }
+.vhs .art-list:before { left: -120px; top: -100px; width: 640px; height: 520px; background: radial-gradient(closest-side, rgba(0,0,0,.7), rgba(0,0,0,0)); }
+.vhs .art-list div { text-shadow: 3px 3px 0 #000, 0 0 18px rgba(0,0,0,.9); }
+.vhs .art-list s { height: 9px; background: #FF3B2F; top: 50%; box-shadow: 0 2px 0 rgba(0,0,0,.5); }
+.vhs .art-list .ck { display: inline-block; margin-left: 18px; color: #4CFF6A; text-shadow: 0 0 16px rgba(76,255,106,.8), 3px 3px 0 #000; }
+.osd { position: absolute; left: 70px; top: 140px; font: 700 52px/1 'JetBrains Mono', monospace; color: #fff; letter-spacing: .04em;
+  text-shadow: 0 0 12px rgba(255,255,255,.6), 4px 4px 0 rgba(0,0,0,.55); white-space: nowrap; }
+.mark { position: absolute; right: 64px; top: 136px; text-align: right; color: #fff; opacity: .58; }
+.mark b { display: block; font: italic 900 50px/1 'Montserrat', sans-serif; letter-spacing: .02em; text-shadow: 3px 3px 0 rgba(0,0,0,.5); }
+.mark i { display: block; font: 700 17px/1 'JetBrains Mono', monospace; letter-spacing: .22em; margin-top: 6px; font-style: normal; text-shadow: 2px 2px 0 rgba(0,0,0,.5); }
+.eye { position: absolute; left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #fff 0, #f6f6f2 52%, #cfcfca 100%);
+  box-shadow: 0 0 0 3px #161616, 0 8px 16px rgba(0,0,0,.5); transform-origin: 50% 50%; }
+.eye i { position: absolute; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #4a4a4a 0, #070707 55%); }
+.eye i:after { content: ''; position: absolute; left: 22%; top: 18%; width: 24%; height: 24%; border-radius: 50%; background: rgba(255,255,255,.85); }
+.gag { position: absolute; left: 0; top: 0; white-space: nowrap; transform-origin: 50% 50%; text-align: center; }
+.gag .gs { display: block; font-size: .42em; margin-top: .18em; letter-spacing: .08em; }
+.gag.stamp { font: 900 80px/1 'Montserrat', sans-serif; color: #E3271D; border: 9px solid #E3271D; border-radius: 16px; padding: 16px 30px 12px;
+  text-transform: uppercase; letter-spacing: .03em; background: rgba(255,240,225,.08); text-shadow: 0 0 1px #E3271D;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/><feComponentTransfer><feFuncA type='discrete' tableValues='1 1 1 1 1 0 1 1 1 1 1'/></feComponentTransfer></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+.gag.tape { font: 900 56px/1 'Montserrat', sans-serif; color: #111; background: #FFD83A; padding: 16px 28px 14px; text-transform: uppercase; border-radius: 6px;
+  box-shadow: 0 10px 0 rgba(0,0,0,.4), 0 0 0 4px #111; }
+.gag.exit { font: 800 70px/1 'Onest', sans-serif; color: #fff; background: #0E9C45; border: 6px solid #fff; border-radius: 14px; padding: 18px 30px 14px;
+  box-shadow: 0 0 60px rgba(60,255,140,.55), 0 10px 0 rgba(0,0,0,.4); }
+.gag.rpg { font: 800 66px/1 'JetBrains Mono', monospace; color: #7CFF6B; text-shadow: 0 0 16px rgba(124,255,107,.85), 4px 4px 0 #000; }
+.gag.comic { font: italic 900 132px/1 'Montserrat', sans-serif; color: #fff; -webkit-text-stroke: 7px #0B3C91; paint-order: stroke fill; text-shadow: 10px 10px 0 #0B3C91; }
+.gag.badge { width: 300px; height: 300px; border-radius: 50%; background: #FF8A1F; color: #fff; border: 8px solid #fff; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; font: 900 92px/1 'Montserrat', sans-serif; box-shadow: 0 12px 0 rgba(0,0,0,.4); text-shadow: 3px 3px 0 rgba(0,0,0,.35); }
+.gag.badge .gs { font-size: 30px; letter-spacing: .04em; }
+.card { position: absolute; left: 0; right: 0; top: 640px; text-align: center; color: #fff; font: 700 54px/1.3 'JetBrains Mono', monospace; text-shadow: 0 0 14px rgba(255,255,255,.4); }
+.card .c1 { font-size: 104px; margin: 14px 0 40px; }
+.card .c2 { font-size: 28px; letter-spacing: .06em; color: rgba(255,255,255,.85); }
+.card .c3 { font-size: 21px; line-height: 1.55; color: rgba(255,255,255,.65); margin-top: 70px; padding: 0 100px; }
+`;
     document.head.appendChild(css);
   }
 
@@ -345,8 +439,15 @@ void main(){
     else if (t >= b.t) a = b;
     else for (let i = 0; i + 1 < ks.length; i++) if (t >= ks[i].t && t <= ks[i + 1].t) { a = ks[i]; b = ks[i + 1]; break; }
     const u = a === b ? 0 : (E[b.ease] || E.inOutSine)(R.clamp((t - a.t) / (b.t - a.t)));
-    const z = R.lerp(a.z, b.z, u);
+    let z = R.lerp(a.z, b.z, u);
     let x = R.lerp(a.x, b.x, u), y = R.lerp(a.y, b.y, u);
+    for (const k of sh.p.punch || []) {          /* punch zooms: snap in, optional focus point, optional release */
+      const at = num(k.at, 0); if (t < at) continue;
+      let env = (E[k.ease] || E.outQuint || E.out)(R.clamp((t - at) / num(k.dur, 0.12)));
+      if (k.hold != null && t > at + k.hold) env *= 1 - E.inOutSine(R.clamp((t - at - k.hold) / num(k.rel, 0.35)));
+      z *= 1 + (num(k.z, 1.15) - 1) * env;
+      if (k.x != null) { x = R.lerp(x, k.x, env); y = R.lerp(y, k.y, env); }
+    }
     const FA = G.W / G.H, PA = sh.aspect;
     let vw, vh;
     if (PA >= FA) { vh = 1 / z; vw = FA / PA / z; } else { vw = 1 / z; vh = PA / FA / z; }
@@ -354,6 +455,11 @@ void main(){
     const mx = Math.abs(o[0]) * 1.1 + 0.002, my = Math.abs(o[1]) * 1.1 + 0.002;
     x = vw / 2 + mx >= 1 - vw / 2 - mx ? 0.5 : R.clamp(x, vw / 2 + mx, 1 - vw / 2 - mx);
     y = vh / 2 + my >= 1 - vh / 2 - my ? 0.5 : R.clamp(y, vh / 2 + my, 1 - vh / 2 - my);
+    for (const s of sh.p.shake || []) {          /* hand-held hit: decaying shake in screen fractions */
+      const at = num(s.at, 0), d = num(s.dur, 0.4); if (t < at || t > at + d) continue;
+      const q = (t - at) / d, amp = num(s.amp, 0.015) * (1 - q) * (1 - q);
+      x += amp * vw * Math.sin(t * 71 + at * 13); y += amp * vh * Math.cos(t * 59 + at * 7);
+    }
     return [x, y, vw, vh];
   }
 
@@ -391,6 +497,21 @@ void main(){
     };
   }
 
+  function vhsFor(sh, t) {
+    const p = sh.p;
+    let gl = 0;
+    for (const g of p.glitch || []) { const q = (t - num(g.at, 0)) / num(g.dur, 0.4); if (q >= 0 && q <= 1) gl = Math.max(gl, num(g.amt, 1) * Math.pow(1 - q, 1.5)); }
+    let fl = 0;
+    for (const a of p.flashes || []) if (t >= a) fl = Math.max(fl, 0.55 * Math.exp(-(t - a) * 12));
+    const dr = p.drama ? R.clamp((t - num(p.drama.at, 0)) / num(p.drama.dur, 0.3)) * num(p.drama.amt, 1) : 0;
+    const bl = p.blue ? R.clamp((t - num(p.blue.at, 0)) / 0.08) : 0;
+    const c1 = camAt(sh, t), c0 = camAt(sh, t - 1 / 30);
+    let mb = [(c1[0] - c0[0]) * 0.6, (c1[1] - c0[1]) * 0.6];
+    const ml = Math.hypot(mb[0], mb[1]);
+    if (ml < 0.004) mb = [0, 0]; else if (ml > 0.08) mb = [mb[0] * 0.08 / ml, mb[1] * 0.08 / ml];
+    return { a: [num(p.vhs, 0), gl, dr, bl], b: [p.rew ? 1 : 0, 0, 0, fl], mb };
+  }
+
   function draw(cur, tl, prev, tp, e, ttype, tg) {
     const gl = G.gl, U = G.U;
     if (!cur.ready()) return;
@@ -401,7 +522,9 @@ void main(){
     gl.uniform4fv(U.uFx3, pack('fx3')); gl.uniform4fv(U.uCells, pack('cells')); gl.uniform4fv(U.uFillA, pack('fillA'));
     gl.uniform4fv(U.uFillB, pack('fillB')); gl.uniform4fv(U.uLoc, pack('loc'));
     gl.uniform1f(U.uT, tg); gl.uniform1f(U.uMix, prev ? e : 1); gl.uniform1f(U.uSeed, cur.ctx.index * 7.13);
-    gl.uniform1i(U.uTrans, { pour: 1, flash: 2, ink: 3 }[ttype] || 0);
+    gl.uniform1i(U.uTrans, { pour: 1, flash: 2, ink: 3, glitch: 4 }[ttype] || 0);
+    const v = vhsFor(cur, tl);
+    gl.uniform4fv(U.uVhs, new Float32Array(v.a)); gl.uniform4fv(U.uVhs2, new Float32Array(v.b)); gl.uniform2fv(U.uMB, new Float32Array(v.mb));
     const bind = (unit, t) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); };
     bind(0, texOf(cur.img)); bind(1, texOf(cur.dep));
     const pb = prev && prev.ready() ? prev : cur;
@@ -423,7 +546,7 @@ void main(){
       const tr = Object.assign({ type: 'pour', dur: 0.62 }, p.trans || {});
 
       /* ---------- overlays ---------- */
-      const ov = R.el('div', 'art-ov', root);
+      const ov = R.el('div', 'art-ov' + (p.vhs ? ' vhs' : ''), root);
       const lab = p.label, plab = prevP && prevP.label;
       let labUpd = null;
       if (lab) {
@@ -484,7 +607,8 @@ void main(){
         const rows = p.list.items.map((it) => {
           const d = R.el('div', '', L, R.esc(it.text));
           const s = it.strike_at != null ? R.el('s', '', d) : null;
-          return { d, s, it };
+          const ck = it.check_at != null ? R.el('b', 'ck', d, '\u2713') : null;
+          return { d, s, it, ck };
         });
         listUpd = (t) => {
           for (const r of rows) {
@@ -497,6 +621,7 @@ void main(){
               r.s.style.transform = `scaleX(${E.out(k)}) rotate(-2deg)`;
               if (k > 0) r.d.style.color = `rgba(244,233,210,${1 - 0.45 * k})`;
             }
+            if (r.ck) { const k = R.clamp((t - r.it.check_at) / 0.3); r.ck.style.opacity = R.clamp(k * 4); r.ck.style.transform = `scale(${R.lerp(2.2, 1, E.outBack(k))})`; }
           }
         };
       }
@@ -517,6 +642,103 @@ void main(){
         };
       }
 
+      /* ---------- VHS gags: googly eyes, stamps, OSD, watermark, end card ---------- */
+      const kf = (keys, t, d0) => {               /* [[t, a, b], ...] -> [a, b], short smooth steps between keys */
+        if (!keys || !keys.length) return d0;
+        let cur = d0;
+        for (const k of keys) {
+          if (t < k[0]) break;
+          const u = E.inOutSine(R.clamp((t - k[0]) / (k[3] || 0.16)));
+          cur = [R.lerp(cur[0], k[1], u), R.lerp(cur[1], k[2], u)];
+        }
+        return cur;
+      };
+      const depthAt = (u, v) => {
+        if (!sh.dpx) {
+          const c = document.createElement('canvas'); c.width = 192; c.height = Math.max(1, Math.round(192 * dep.naturalHeight / dep.naturalWidth));
+          const g = c.getContext('2d'); g.drawImage(dep, 0, 0, c.width, c.height);
+          try { sh.dpx = g.getImageData(0, 0, c.width, c.height).data; } catch (err) { sh.dpx = new Uint8ClampedArray(c.width * c.height * 4).fill(128); }
+          sh.dw = c.width; sh.dh = c.height;
+        }
+        const x = Math.round(R.clamp(u) * (sh.dw - 1)), y = Math.round(R.clamp(v) * (sh.dh - 1));
+        return sh.dpx[(y * sh.dw + x) * 4] / 255;
+      };
+      const eyes = (p.eyes || []).map((e, i) => { const el = R.el('div', 'eye', ov); el.style.display = 'none'; return { e, el, pu: R.el('i', '', el), seed: i * 1.7 + ctx.index * 0.9 }; });
+      const eyeUpd = eyes.length ? (t) => {
+        if (!sh.ready()) return;
+        const c = camAt(sh, t), c0 = camAt(sh, t - 1 / 30);
+        const ok = E.inOutSine(R.clamp(t / Math.max(0.1, sh.dur))) * 2 - 1, foc = num(p.focus, 0.5);
+        for (const o of eyes) {
+          const e = o.e, at = num(e.at, 0);
+          if (t < at || (e.out != null && t > e.out + 0.15)) { o.el.style.display = 'none'; continue; }
+          o.el.style.display = 'block';
+          const pos = kf(e.path, t, [e.x, e.y]);
+          if (e.d == null) e.d = depthAt(pos[0], pos[1]);
+          const ex = pos[0] - sh.orbit[0] * ok * (e.d - foc), ey = pos[1] - sh.orbit[1] * ok * (e.d - foc);
+          const sx = ((ex - c[0]) / c[2] + 0.5) * W, sy = ((ey - c[1]) / c[3] + 0.5) * H;
+          const rp = e.r * H / c[3];
+          const sc = E.outBack(R.clamp((t - at) / 0.28)) * (e.out != null ? 1 - R.clamp((t - e.out) / 0.15) : 1);
+          let [lx, ly] = kf(e.look, t, [0, 0.6]);
+          for (const te of [at].concat(e.boing || [], p.boing || [])) {
+            if (t < te) continue;
+            const dt = t - te, a = Math.exp(-dt * 4.2);
+            lx += a * Math.sin(dt * 19 + o.seed) * 0.95; ly += a * Math.cos(dt * 15 + o.seed * 1.3) * 0.95;
+          }
+          lx -= (c[0] - c0[0]) / c[2] * 22; ly -= (c[1] - c0[1]) / c[3] * 22;
+          const m = Math.hypot(lx, ly); if (m > 1) { lx /= m; ly /= m; }
+          const pr = rp * 0.56, range = rp - pr - rp * 0.05;
+          o.el.style.width = o.el.style.height = (2 * rp).toFixed(1) + 'px';
+          o.el.style.transform = `translate(${(sx - rp).toFixed(1)}px,${(sy - rp).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+          o.pu.style.width = o.pu.style.height = (2 * pr).toFixed(1) + 'px';
+          o.pu.style.left = (rp - pr + lx * range).toFixed(1) + 'px'; o.pu.style.top = (rp - pr + ly * range).toFixed(1) + 'px';
+        }
+      } : null;
+      const gags = (p.gags || []).map((g) => {
+        const el = R.el('div', 'gag ' + (g.kind || 'tape'), ov, R.esc(g.text || '') + (g.sub ? `<span class="gs">${R.esc(g.sub)}</span>` : ''));
+        if (g.size) el.style.fontSize = g.size + 'px';
+        el.style.display = 'none';
+        return { g, el };
+      });
+      const gagUpd = gags.length ? (t) => {
+        for (const { g, el } of gags) {
+          const at = num(g.at, 0), out = g.out != null ? +g.out : 1e9;
+          const vis = t >= at && t < out + 0.16;
+          el.style.display = vis ? 'block' : 'none';
+          if (!vis) continue;
+          const dt = t - at, kind = g.kind || 'tape';
+          let k = 1, o = 1, rot = num(g.rot, -6), dy = 0;
+          if (kind === 'stamp') {
+            const u = R.clamp(dt / 0.13);
+            k = 2.5 - 1.5 * u * u; o = R.clamp(u * 3);
+            if (dt > 0.13) k *= 1 + 0.05 * Math.exp(-(dt - 0.13) * 12) * Math.sin((dt - 0.13) * 42);
+          } else if (kind === 'rpg') {
+            dy = -150 * E.out(R.clamp(dt / 1.5)); o = R.clamp(dt / 0.08) * (1 - R.clamp((dt - 1.2) / 0.4)); rot = 0;
+          } else {
+            k = R.lerp(0.2, 1, E.outBack(R.clamp(dt / 0.3))); o = R.clamp(dt / 0.06);
+            rot += 2.5 * Math.sin(dt * 5.5) * Math.exp(-dt * 0.8);
+            if (kind === 'comic') k *= 1 + 0.04 * Math.sin(dt * 9);
+          }
+          if (t > out) { const u = R.clamp((t - out) / 0.16); o *= 1 - u; k *= 1 - 0.25 * u; }
+          el.style.opacity = o.toFixed(3);
+          el.style.transform = `translate(${num(g.x, 540)}px,${(num(g.y, 900) + dy).toFixed(1)}px) translate(-50%,-50%) rotate(${rot.toFixed(2)}deg) scale(${k.toFixed(4)})`;
+        }
+      } : null;
+      const osd = (p.osd || []).map((d) => { const el = R.el('div', 'osd', ov, R.esc(d.text)); el.style.display = 'none'; if (d.top) el.style.top = d.top + 'px'; return { d, el }; });
+      const osdUpd = osd.length ? (t) => {
+        for (const { d, el } of osd) {
+          const vis = t >= num(d.at, 0) && (d.out == null || t < d.out);
+          const on = vis && (!d.blink || Math.floor((t - num(d.at, 0)) * 2.2) % 2 === 0);
+          el.style.display = on ? 'block' : 'none';
+        }
+      } : null;
+      const mark = p.mark ? R.el('div', 'mark', ov, `<b>${R.esc(p.mark)}</b><i>${R.esc(p.mark_sub || '')}</i>`) : null;
+      let cardUpd = null;
+      if (p.card) {
+        const C = R.el('div', 'card', ov, p.card.lines.map((l, i) => `<div class="c${i}">${R.esc(l)}</div>`).join(''));
+        const at = num(p.card.at, 0);
+        cardUpd = (t) => { C.style.opacity = t >= at ? 1 : 0; C.style.transform = `translateX(${(t >= at && t < at + 0.12 ? (Math.sin(t * 90) * 8) : 0).toFixed(1)}px)`; };
+      }
+
       return {
         update(tl, tg) {
           if (G.cv.parentNode !== root) root.insertBefore(G.cv, root.firstChild);
@@ -524,6 +746,8 @@ void main(){
           if (ctx.index > 0 && tr.type !== 'cut' && tl < tr.dur && SHOTS[ctx.index - 1]) { prev = SHOTS[ctx.index - 1]; e = R.clamp(tl / tr.dur); }
           draw(sh, tl, prev, prev ? prev.dur + tl : 0, e, tr.type, tg == null ? ctx.start + tl : tg);
           if (labUpd) labUpd(tl); if (musUpd) musUpd(tl); if (listUpd) listUpd(tl); if (titleUpd) titleUpd(tl);
+          if (eyeUpd) eyeUpd(tl); if (gagUpd) gagUpd(tl); if (osdUpd) osdUpd(tl); if (cardUpd) cardUpd(tl);
+          if (mark) { const g = tg == null ? ctx.start + tl : tg; mark.style.transform = `translate(${(Math.sin(g * 0.7) * 3).toFixed(1)}px,${(Math.cos(g * 0.5) * 2).toFixed(1)}px)`; }
         },
         anchors: {},
         autoCursor: () => null,
