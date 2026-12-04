@@ -1,5 +1,6 @@
-"""Sound for the VHS-translation cut: nasal single-voice 'translator' over a quiet English 'original', a lo-fi score with
-tape wow/flutter and hiss, and gag SFX from work/events.json (boing, stamp, whoosh, record scratch, rewind, VCR clunks).
+"""Sound for the VHS-translation cut: hoarse, nasal single-voice 'translator' over a quiet English 'original', a lo-fi score
+with tape wow/flutter and hiss, and SFX for the gags inside the pictures from work/events.json (slurp, bite, brew, foam,
+water and bubbles, a bronze statue falling, a choir, a talking jaw, VCR clunks).
 usage: python3 -I tools/mix_vhs.py BEER_DIR   -> work/mix_vhs.wav"""
 import json, sys
 from pathlib import Path
@@ -58,10 +59,14 @@ def wow(x, depth=1.0):
 
 # ---------------------------------------------------------------- voices
 # translator: dry, nasal (clothespin-on-the-nose), squashed
-v = hp(ru, 190, 3); v = lp(v, 5600, 3)
-v = peq(v, 360, -4.0, 0.9); v = peq(v, 1150, 5.5, 1.3); v = peq(v, 2800, 3.0, 1.6)
-v = np.tanh(v * 2.2) / np.tanh(2.2)
-v = compress(v, -26, 4.0, makeup=6.0)
+v = hp(ru, 170, 3); v = lp(v, 5000, 3)
+v = peq(v, 330, -4.5, 0.9); v = peq(v, 1050, 6.5, 1.2); v = peq(v, 2600, 2.5, 1.6)
+# hoarse: a little creak (sub-harmonic roughness) and breath that follows the voice
+envv = lp(np.abs(ru), 25)
+v = v * (1 + 0.13 * np.sin(2 * np.pi * np.cumsum(46 + 6 * lp(noise(N), 3)) / SR)).astype(np.float32)
+v = v + bp(noise(N), 2200, 6500) * envv * 0.55
+v = np.tanh(v * 2.6) / np.tanh(2.6)
+v = compress(v, -26, 4.5, makeup=6.5)
 # the 'original': distant, a bit roomy, on worn tape
 ir_n = int(0.38 * SR); ir = noise(ir_n) * np.exp(-np.arange(ir_n) / SR / 0.09); ir[0] = 6.0; ir /= np.abs(ir).sum() / 4
 o = hp(en, 140); o = lp(o, 6200)
@@ -73,7 +78,7 @@ NT = {'C': -9, 'C#': -8, 'D': -7, 'Eb': -6, 'E': -5, 'F': -4, 'F#': -3, 'G': -2,
 def nf(n): return 440.0 * 2 ** ((NT[n[:-1]] + 12 * (int(n[-1]) - 4)) / 12)
 CH = {'Dm': ['D3', 'A3', 'F4'], 'Bb': ['Bb2', 'F3', 'D4'], 'F': ['F2', 'C3', 'A3'], 'C': ['C3', 'G3', 'E4'], 'Gm': ['G2', 'D3', 'Bb3'],
       'A': ['A2', 'E3', 'C#4'], 'D': ['D3', 'F#3', 'A3', 'D4']}
-PROG = dict(hook='Dm', raq='Bb', sum='F', nin='C', egy='Gm', bab='A', rom='Dm', mon='F', hil='Bb', bav='C', pil='F', pas='Gm', pat='A', fin='D')
+PROG = dict(hook='Dm', raq='Bb', sum='F', egy='Gm', bab='A', rom='Dm', hil='Bb', pas='Gm', fin='D')
 ids = [k for k in PROG]
 starts = [0.0] + [PH[k]['ru0'] - 0.12 for k in ids[1:]]
 ends = starts[1:] + [T_STOP]
@@ -108,18 +113,20 @@ while tm < ends[-2]:
 music = lp(pad, 3000) * 0.55 + lp(bass, 400) * 0.25 + lp(arp, 4500) * 0.2
 music *= np.clip(t / 0.6, 0, 1) * np.clip((T_STOP - t) / 0.05, 0, 1)
 # rewind: the score plays backwards and fast
-rw = [e for e in EV if e['kind'] == 'rewind'][0]
-ra, rb = int(rw['t'] * SR), int(rw['end'] * SR)
-src = music[max(0, ra - int((rb - ra) * 2.2)):ra][::-1]
-fast = signal.resample(src, rb - ra).astype(np.float32) if len(src) > 10 else np.zeros(rb - ra, np.float32)
-music[ra:rb] = fast * 0.9
+for rw in [e for e in EV if e['kind'] == 'rewind']:
+    ra, rb = int(rw['t'] * SR), int(rw['end'] * SR)
+    src = music[max(0, ra - int((rb - ra) * 2.2)):ra][::-1]
+    fast = signal.resample(src, rb - ra).astype(np.float32) if len(src) > 10 else np.zeros(rb - ra, np.float32)
+    music[ra:rb] = fast * 0.9
 music = wow(music, 1.6)
 music = lp(music, 5000)
 
 # ---------------------------------------------------------------- sfx
 sfx = np.zeros(N, np.float32)
 G = dict(boing=0.30, whoosh=0.30, hit=0.55, stamp=0.7, strike=0.18, ding=0.22, pop=0.35, kick=0.5, splash=0.45, glug=0.4,
-         scratch=0.45, sting=0.32, buzz=0.16, levelup=0.2, glitch=0.22, tape_start=0.5, clink=0.3, stop=0.6, fire=0.06, pour=0.25, rewind=0.22)
+         scratch=0.45, sting=0.32, buzz=0.16, levelup=0.2, glitch=0.22, tape_start=0.5, clink=0.3, stop=0.6, fire=0.06, pour=0.25, rewind=0.22,
+         slurp=0.45, crunch=0.6, brew=0.22, foam=0.3, kaching=0.32, knead=0.3, sigh=0.22, water=0.22, bubbles=0.5, creak=0.3, thud=0.75,
+         choir=0.32, clack=0.14)
 def s_boing(d=0.5):
     n = int(d * SR); x = np.arange(n) / SR
     f = 210 * (1 + 0.35 * np.sin(2 * np.pi * 13 * x) * np.exp(-x * 4)) * (1 + 0.6 * np.exp(-x * 9))
@@ -226,6 +233,82 @@ def s_rewind(d):
     chatter = bp(noise(n), 2000, 6000) * (0.5 + 0.5 * (np.sin(2 * np.pi * 31 * x) > 0)) * 0.6
     return ((whine + chatter) * np.clip(x / 0.08, 0, 1) * np.clip((d - x) / 0.05, 0, 1)).astype(np.float32)
 
+def bloop(f0, d=0.07, up=2.2):
+    n = int(d * SR); return sweep(f0, f0 * up, d) * env_ad(n, 0.002, d * 0.35)
+def s_slurp(d):                    # through a straw: gurgling band of noise that climbs, then the empty-straw rattle
+    n = int(d * SR); x = np.arange(n) / SR; nz = noise(n); out = np.zeros(n, np.float32)
+    for k0 in range(0, n, 384):
+        fc = 350 + 1700 * (k0 / n) ** 1.5; out[k0:k0 + 384] = bp(nz[k0:k0 + 768], fc * 0.6, fc * 1.6)[:len(out[k0:k0 + 384])]
+    gate = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * np.cumsum(17 + 9 * rng.random(n)) / SR))
+    out = out * (0.4 + 0.6 * gate) * np.clip(x / 0.04, 0, 1) * np.clip((d - x) / 0.05, 0, 1) * 2.5
+    tail = np.zeros(int(0.35 * SR), np.float32)
+    for i in range(5): add(tail, bloop(rng.uniform(500, 900), 0.05, 1.6) * 0.5, i * 0.06)
+    return np.concatenate([out, tail + bp(noise(len(tail)), 2500, 6000) * env_ad(len(tail), 0.005, 0.08) * 0.6])
+def s_crunch():                    # crust breaking: dense crackles + a soft jaw thump
+    n = int(0.32 * SR); out = lp(noise(n), 300) * env_ad(n, 0.002, 0.04) * 0.6
+    for _ in range(26):
+        j = int(rng.uniform(0, 0.22) * SR); m = int(rng.uniform(0.002, 0.012) * SR)
+        out[j:j + m] += (hp(noise(m), 1400) * np.exp(-np.arange(m) / (m / 3)) * rng.uniform(0.4, 1.4))[:n - j]
+    return out
+def s_brew(d):                     # porridge-like bubbling
+    n = int(d * SR); out = lp(noise(n), 250) * 0.25
+    for _ in range(int(d * 14)): add(out, bloop(rng.uniform(140, 420), rng.uniform(0.04, 0.09)) * rng.uniform(0.3, 0.9), rng.uniform(0, d - 0.1))
+    return out * np.clip(np.arange(n) / SR / 0.4, 0, 1)
+def s_foam():                      # fizz of a rising head
+    n = int(1.4 * SR); out = hp(noise(n), 3500) * 0.3
+    for _ in range(220):
+        j = int(rng.uniform(0, 1.3) * SR); m = int(0.0015 * SR); out[j:j + m] += hp(noise(m), 5000) * rng.uniform(0.3, 1.0)
+    return out * env_ad(n, 0.04, 0.5)
+def s_kaching():
+    n = int(1.0 * SR); x = np.arange(n) / SR
+    bell = sum(np.sin(2 * np.pi * f * x) * a * np.exp(-x / dd) for f, a, dd in ((2093, 1, .35), (2637, .8, .3), (4186, .3, .2)))
+    bell = np.where(x > 0.09, np.roll(bell, int(0.09 * SR)), bell * (x < 0.09))
+    clunk = np.zeros(n); m = int(0.08 * SR); clunk[:m] = (lp(noise(m), 1500) * env_ad(m, 0.001, 0.02))
+    return (bell * 0.6 + clunk).astype(np.float32)
+def s_knead(d, hz):                # sped-up work: thumps of dough on stone
+    n = int(d * SR); out = np.zeros(n, np.float32); k = 0; tt = 0.0
+    while tt < d - 0.05:
+        m = int(0.09 * SR); th = sweep(110, 60, 0.09) * env_ad(m, 0.001, 0.025) + lp(noise(m), 900) * env_ad(m, 0.001, 0.02) * 0.6
+        add(out, th * (1.0 if k % 2 == 0 else 0.7), tt); tt += 1 / hz / 2; k += 1
+    return out
+def s_sigh():                      # three tired men exhale
+    n = int(0.8 * SR); x = np.arange(n) / SR
+    br = bp(noise(n), 500, 1800) * np.sin(np.pi * np.clip(x / 0.8, 0, 1)) ** 1.5
+    return br.astype(np.float32)
+def s_water(d):                    # rising river: low rush + sparse bubbles
+    n = int(d * SR); x = np.arange(n) / SR
+    out = lp(noise(n), 500) * (0.3 + 0.7 * np.clip(x / max(d * 0.6, 0.1), 0, 1)) * 0.6
+    for _ in range(int(d * 6)): add(out, bloop(rng.uniform(180, 380), 0.08) * 0.5, rng.uniform(0, d - 0.1))
+    return out * np.clip((d - x) / 0.3, 0, 1)
+def s_bubbles(d):                  # the drowned man says 'bool'
+    out = np.zeros(int((d + 0.3) * SR), np.float32)
+    for i, at in enumerate(np.arange(0, d, 0.16)):
+        add(out, bloop(150 + 30 * (i % 3) + rng.uniform(-10, 10), 0.11, 2.6) * (1 - 0.5 * at / d), at)
+    return lp(out, 2500)
+def s_creak():
+    d = 0.45; n = int(d * SR); x = np.arange(n) / SR
+    f = 80 + 30 * np.sin(2 * np.pi * 3 * x) + 8 * lp(noise(n), 40)
+    return (bp(saw(1, d) * 0 + np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)), 500, 2200) * np.sin(np.pi * x / d)).astype(np.float32)
+def s_thud():                      # a bronze soldier hits the floor
+    n = int(1.6 * SR); x = np.arange(n) / SR
+    boom = sweep(90, 38, 0.5)
+    boom = np.pad(boom, (0, n - len(boom))) * env_ad(n, 0.002, 0.18)
+    clang = sum(np.sin(2 * np.pi * f * x) * a * np.exp(-x / dd) for f, a, dd in ((310, .5, .5), (873, .35, .35), (1460, .25, .22), (2210, .15, .15)))
+    rattle = np.zeros(n, np.float32)
+    for at in (0.16, 0.27, 0.34):
+        m = int(0.06 * SR); add(rattle, bp(noise(m), 800, 3000) * env_ad(m, 0.001, 0.015) * 0.5, at)
+    return (boom * 1.2 + clang * 0.5 + rattle + lp(noise(n), 1200) * env_ad(n, 0.001, 0.05) * 0.5).astype(np.float32)
+def s_choir():                     # 'aaah' — divine revelation
+    d = 1.6; n = int(d * SR); x = np.arange(n) / SR; out = np.zeros(n, np.float32)
+    for m in ('D4', 'F#4', 'A4', 'D5'):
+        for det in (-0.004, 0.004):
+            f = nf(m) * (1 + det) * (1 + 0.006 * np.sin(2 * np.pi * 5.2 * x + rng.uniform(0, 6)))
+            out += sum(np.sin(2 * np.pi * np.cumsum(f * h) / SR) / h for h in range(1, 12) if nf(m) * h < 7000).astype(np.float32)
+    out = bp(out, 600, 1400) + bp(out, 2300, 3200) * 0.4
+    return (out * np.clip(x / 0.15, 0, 1) * np.exp(-np.maximum(0, x - 0.5) / 0.5)).astype(np.float32)
+def s_clack():                     # the cut-out jaw shuts
+    n = int(0.03 * SR); return bp(noise(n), 1800, 4200) * env_ad(n, 0.0005, 0.006) + sweep(900, 600, 0.03) * env_ad(n, 0.0005, 0.008) * 0.4
+
 for e in EV:
     k, at = e['kind'], e['t']
     if k == 'boing': x = s_boing()
@@ -249,6 +332,19 @@ for e in EV:
     elif k == 'fire': x = s_fire(e['end'] - at)
     elif k == 'pour': x = s_pour(e['end'] - at + 0.5)
     elif k == 'rewind': x = s_rewind(e['end'] - at)
+    elif k == 'slurp': x = s_slurp(e.get('dur', 0.5))
+    elif k == 'crunch': x = s_crunch()
+    elif k == 'brew': x = s_brew(e['end'] - at + 0.6)
+    elif k == 'foam': x = s_foam()
+    elif k == 'kaching': x = s_kaching()
+    elif k == 'knead': x = s_knead(e['end'] - at, e.get('hz', 3))
+    elif k == 'sigh': x = s_sigh()
+    elif k == 'water': x = s_water(e['end'] - at)
+    elif k == 'bubbles': x = s_bubbles(e.get('dur', 1.2))
+    elif k == 'creak': x = s_creak()
+    elif k == 'thud': x = s_thud()
+    elif k == 'choir': x = s_choir()
+    elif k == 'clack': x = s_clack()
     else: print('unknown event', k); continue
     x = x / (np.abs(x).max() + 1e-9)
     add(sfx, x, at, G[k])

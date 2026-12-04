@@ -1,77 +1,12 @@
 [
- {
-  "id": "hook",
-  "en": "Beer may be older than bread.",
-  "ru": "Пиво, возможно, старше хлеба. То есть сначала выпили, а закусывать начали потом."
- },
- {
-  "id": "raq",
-  "en": "Thirteen thousand years ago, in Raqefet Cave, people were already brewing grain.",
-  "ru": "Тринадцать тысяч лет назад, пещера Ракефет. Колеса ещё нет, письменности нет, а брага из зерна уже есть. Приоритеты!"
- },
- {
-  "id": "sum",
-  "en": "In Sumer, beer was sipped through long straws, and workers were paid in beer.",
-  "ru": "В Шумере пиво пили через длинные трубочки, а зарплату платили пивом. Профсоюз одобряет."
- },
- {
-  "id": "nin",
-  "en": "The hymn to Ninkasi is, in fact, a recipe.",
-  "ru": "Гимн богине Нинкаси — по сути рецепт. Первая песня, которую можно сварить."
- },
- {
-  "id": "egy",
-  "en": "The pyramid builders were given bread and beer.",
-  "ru": "Строителям пирамид выдавали хлеб и пиво. Вот такой соцпакет."
- },
- {
-  "id": "bab",
-  "en": "Under Hammurabi's code, a cheating tavern keeper was thrown into the water.",
-  "ru": "По законам Хаммурапи трактирщицу, обманувшую на пиве, бросали в воду. Без суда и адвоката. Буль-буль."
- },
- {
-  "id": "rom",
-  "en": "The Romans called beer a drink for barbarians.",
-  "ru": "Римляне считали пиво напитком варваров. Варвары, кстати, потом Рим и взяли. Совпадение? Не думаю."
- },
- {
-  "id": "mon",
-  "en": "In the Middle Ages, monks brewed it.",
-  "ru": "В Средние века пиво варили монахи. Помолились — сварили. Сварили — помолились."
- },
- {
-  "id": "hil",
-  "en": "Abbess Hildegard wrote that the bitterness of hops keeps beer from spoiling.",
-  "ru": "А настоятельница Хильдегарда записала: горечь хмеля не даёт пиву испортиться. Женщина. Спасла. Пиво."
- },
- {
-  "id": "bav",
-  "en": "In fifteen sixteen, Bavaria allowed only water, barley and hops. Yeast was not on the list.",
-  "ru": "Тысяча пятьсот шестнадцатый, Бавария: в пиве только вода, ячмень, хмель. Дрожжей в списке нет — их ещё не открыли. А они, заразы, там были."
- },
- {
-  "id": "pil",
-  "en": "In eighteen forty-two, Pilsen brewed the first golden lager.",
-  "ru": "Тысяча восемьсот сорок второй, Пльзень. Первый золотистый лагер. Чехи, уважаю."
- },
- {
-  "id": "pas",
-  "en": "In eighteen seventy-six, Pasteur showed that yeast ferments beer, and microbes spoil it.",
-  "ru": "Тысяча восемьсот семьдесят шестой. Пастер: пиво бродит из-за дрожжей, а портится из-за микробов. Микробы, на выход!"
- },
- {
-  "id": "pat",
-  "en": "In twenty eleven, the wild ancestor of lager yeast was found in Patagonia.",
-  "ru": "А дикого предка лагерных дрожжей нашли только в две тысячи одиннадцатом — на буках в Патагонии. Так что каждый лагер — наполовину патагонец."
- },
- {
-  "id": "fin",
-  "en": "Every glass holds thirteen thousand years of experiments. Cheers.",
-  "ru": "Так что в каждой кружке — тринадцать тысяч лет опытов. Ваше здоровье!"
- },
- {
-  "id": "cred",
-  "en": "",
-  "ru": "Перевод — студия «Пенная»."
- }
+ {"id": "hook", "en": "Beer may be older than bread.", "ru": "Пиво старше хлеба. Сначала выпили — потом закусили.", "pause": 0.9},
+ {"id": "raq", "en": "Thirteen thousand years ago, people were already brewing grain.", "ru": "Тринадцать тысяч лет назад. Колеса нет. Письменности нет. А брага — есть.", "pause": 1.0},
+ {"id": "sum", "en": "In Sumer, beer was sipped through straws, and wages were paid in beer.", "ru": "Шумеры пили пиво через трубочку. И получали им зарплату.", "pause": 0.5},
+ {"id": "egy", "en": "The pyramid builders were given bread and beer.", "ru": "Египет. Строителям пирамид — хлеб и пиво. Соцпакет.", "pause": 0.7},
+ {"id": "bab", "en": "Under Hammurabi's code, a cheating tavern keeper was thrown into the river.", "ru": "Законы Хаммурапи: обманул с пивом — в реку. Буль.", "pause": 1.1},
+ {"id": "rom", "en": "The Romans called beer a drink for barbarians. Then the barbarians took Rome.", "ru": "Римляне звали пиво пойлом варваров. Потом варвары взяли Рим.", "pause": 0.9},
+ {"id": "hil", "en": "Abbess Hildegard wrote that hops keep beer from spoiling.", "ru": "Монахиня Хильдегарда: хмель спасает пиво от порчи. Озарение!", "pause": 0.8},
+ {"id": "pas", "en": "Pasteur showed that yeast makes beer, and microbes spoil it.", "ru": "Пастер: пиво делают дрожжи, портят — микробы. Микробы — на выход!", "pause": 0.7},
+ {"id": "fin", "en": "Thirteen thousand years of practice. Cheers!", "ru": "Тринадцать тысяч лет опытов. Ваше здоровье!", "pause": 0.5},
+ {"id": "cred", "en": "", "ru": "Перевод — студия «Пенная».", "pause": 0}
 ]

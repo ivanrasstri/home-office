@@ -8,9 +8,10 @@ import numpy as np
 import soundfile as sf
 
 ap = argparse.ArgumentParser()
-ap.add_argument('B'); ap.add_argument('--voice', default='dmitri'); ap.add_argument('--rate', default='+10%')
+ap.add_argument('B'); ap.add_argument('--voice', default='dmitri'); ap.add_argument('--rate', default='+4%')
 ap.add_argument('--en-voice', default='work/piper_en/en_US-ryan-high.onnx')
 ap.add_argument('--lead-en', type=float, default=0.5); ap.add_argument('--gap', type=float, default=0.22)
+ap.add_argument('--pitch', type=float, default=-1.2, help='semitones; the voice is synthesised faster and slowed down by resampling, so timbre drops and tempo stays at --rate')
 a = ap.parse_args()
 HERE = Path(__file__).resolve().parent.parent
 def here(name, B):          # project file: next to the tools/ folder if present, else in the work dir
@@ -23,19 +24,26 @@ tmp = B / 'work/ph'; tmp.mkdir(parents=True, exist_ok=True)
 
 import hashlib
 LEXH = hashlib.md5(here('lexicon_beer.json', B).read_bytes()).hexdigest()[:8]
+STRETCH = 2 ** (-a.pitch / 12)                     # >1 when the pitch goes down
+SYN_RATE = f"{((1 + float(a.rate.strip('%')) / 100) * STRETCH - 1) * 100:+.0f}%"
 ru_parts = []
 for i, p in enumerate(phr):
     tf = tmp / f'{i:02d}.txt'; tf.write_text(p['ru'], encoding='utf-8')
     wv, wj = tmp / f'{i:02d}.wav', tmp / f'{i:02d}.json'
-    if not wv.exists() or json.loads(wj.read_text()).get('_text') != p['ru'] + a.voice + a.rate + LEXH:
+    if not wv.exists() or json.loads(wj.read_text()).get('_text') != p['ru'] + a.voice + SYN_RATE + LEXH:
         r = subprocess.run([sys.executable, SAY, '--text-file', str(tf), '--out', str(wv), '--words', str(wj), '--voice', a.voice,
-                            '--rate', a.rate, '--lead', '0.05', '--lexicon', str(here('lexicon_beer.json', B)), '--models-dir', str(B / 'work/piper'),
+                            '--rate', SYN_RATE, '--lead', '0.05', '--lexicon', str(here('lexicon_beer.json', B)), '--models-dir', str(B / 'work/piper'),
                             '--timing', 'engine'], capture_output=True, text=True, env=dict(os.environ, HF_HUB_OFFLINE='1'))
         if r.returncode:
             print(r.stderr[-2000:]); raise SystemExit(f'say.py failed on phrase {i}')
-        j = json.loads(wj.read_text()); j['_text'] = p['ru'] + a.voice + a.rate + LEXH; wj.write_text(json.dumps(j, ensure_ascii=False))
+        j = json.loads(wj.read_text()); j['_text'] = p['ru'] + a.voice + SYN_RATE + LEXH; wj.write_text(json.dumps(j, ensure_ascii=False))
     x, sr = sf.read(wv, dtype='float32'); assert sr == SR
-    ru_parts.append((x, json.loads(wj.read_text())['words']))
+    ws = json.loads(wj.read_text())['words']
+    if abs(STRETCH - 1) > 1e-3:                      # slow down by resampling: lower pitch and formants, timings scale
+        from scipy.signal import resample_poly
+        up = int(round(STRETCH * 1000)); x = resample_poly(x, up, 1000).astype(np.float32)
+        ws = [dict(w, start=round(w['start'] * STRETCH, 3), end=round(w['end'] * STRETCH, 3)) for w in ws]
+    ru_parts.append((x, ws))
 
 from piper import PiperVoice
 from piper.config import SynthesisConfig
@@ -61,7 +69,7 @@ for i, (p, (x, ws)) in enumerate(zip(phr, ru_parts)):
     for w in ws:
         w2 = dict(w); w2['start'] = round(w['start'] + ru0, 3); w2['end'] = round(w['end'] + ru0, 3); w2['phrase'] = i; w2['pid'] = p['id']
         words.append(w2)
-    t = ru1 + (a.gap if p['id'] not in ('fin',) else 0.5)
+    t = ru1 + max(a.gap, float(p.get('pause', a.gap)))
 total = t + 1.6
 N = int(total * SR)
 ru, en = np.zeros(N, np.float32), np.zeros(N, np.float32)
