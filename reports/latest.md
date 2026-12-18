@@ -1,55 +1,56 @@
-# Подборка вакансий — 2026-12-17 12:38 UTC
+# Подборка вакансий — 2026-12-18 12:13 UTC
 
-Всего просмотрено: **272**. Новых подходящих: **6**.
+Всего просмотрено: **264**. Новых подходящих: **6**.
 
 > **Как откликнуться:** скопируй `ID` нужной вакансии и запусти workflow
 > **Actions → Apply to job → Run workflow**, вставив ID в поле `job_ids`
 > (можно несколько через запятую). Бот точечно подготовит письмо и
 > адаптированное резюме в папке `applications/`.
 
-## 1. Project Manager / Producer в TopHouse — полносервисный издатель и разработчик игр для взрослых, поддерживающий студии на — @forproducer  ·  62/100
+## 1. 💫 #кандидат Project Manager | Operations Manager | Project & Operations Lead • 4+ года в EdTech и digital: запускала нов — @rfoundersjobs  ·  56/100
 _telegram_
 
-- 🆔 `7cd39f2592814740`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://t.me/forproducer/2087
-- Почему подходит: совпадение в названии: producer, project manager; совпадение в описании: проджект; доп. сигналы: маркетинг, ии; удалёнка
-- Project Manager / Producer в TopHouse — полносервисный издатель и разработчик игр для взрослых, поддерживающий студии на всех этапах — от финансирования и разработки до маркетинга и дистрибуции. Удалённая работа. Пост компании на LinkedIn. Больше вакансий для продактов и проджектов: @forproducts
+- 🆔 `2467c2a6e31661ee`  ← вставь в Apply to job, чтобы откликнуться
+- 🔗 https://t.me/rfoundersjobs/844
+- Почему подходит: совпадение в названии: project manager, operations manager; доп. сигналы: контент, content, design, ии
+- 💫 #кандидат Project Manager | Operations Manager | Project & Operations Lead • 4+ года в EdTech и digital: запускала новые направления с нуля, руководила командами до 20 человек на рынках Индонезии, Латинской Америки и СНГ. • Сейчас руководит контент-производством EdTech-школы для рынка Индонезии: ~…
 
-## 2. People Operations Manager — Juniper Square  ·  36/100
+## 2. Junior Project Manager iGaming Местоположение: Не указано Формат работы: Удаленно Занятость: Гибкий график Опубликована: — @wntdpm  ·  42/100
+_telegram_
+
+- 🆔 `7af292d69e2ef8c9`  ← вставь в Apply to job, чтобы откликнуться
+- 🔗 https://t.me/wntdpm/1749
+- Почему подходит: совпадение в названии: project manager; совпадение в описании: operations manager; доп. сигналы: marketing, ии; удалёнка
+- Junior Project Manager iGaming Местоположение: Не указано Формат работы: Удаленно Занятость: Гибкий график Опубликована: 08.12.2026 Требования: • Опыт работы в роли Project Manager / Operations Manager / Team Coordinator, Support Manager от 6 месяцев в Marketing • Понимание принципов выстраивания пр…
+
+## 3. ⚡️ Проджект менеджер в TopHouse Задачи: • Управление командой на всех этапах разработки • Планирование проекта и продюси — @careerstation_pm  ·  38/100
+_telegram_
+
+- 🆔 `f0810aec62891ab5`  ← вставь в Apply to job, чтобы откликнуться
+- 🔗 https://t.me/careerstation_pm/1691
+- Почему подходит: совпадение в названии: проджект; совпадение в описании: продюсер; доп. сигналы: ии; удалёнка
+- ⚡️ Проджект менеджер в TopHouse Задачи: • Управление командой на всех этапах разработки • Планирование проекта и продюсирование проекта • Выстраивание и оптимизация рабочих процессов внутри команды • Коммуникация между отделами, решение блокеров и управление рисками • Ведение и актуализация проектно…
+
+## 4. Вакансия: Project Manager / Менеджер проектов (EdTech) Зарплата: от 100 000 рублей Местоположение: Не указано Формат раб — @wntdpm  ·  32/100
+_telegram_
+
+- 🆔 `6aee6afd468d1429`  ← вставь в Apply to job, чтобы откликнуться
+- 🔗 https://t.me/wntdpm/1758
+- Почему подходит: совпадение в названии: project manager; доп. сигналы: ии; удалёнка
+- Вакансия: Project Manager / Менеджер проектов (EdTech) Зарплата: от 100 000 рублей Местоположение: Не указано Формат работы: Удаленно Опубликована: 11.12.2026 Требования: • Опыт работы в онлайн-школах / EdTech от 1 года (обязательно отражён в резюме) • Опыт управления командой и подрядчиками • Умени…
+
+## 5. Project Manager — Think Ahead  ·  28/100
 _weworkremotely · Remote_
 
-- 🆔 `b6da67872df044fa`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://weworkremotely.com/remote-jobs/juniper-square-people-operations-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-management-and-finance-jobs
-- Почему подходит: совпадение в названии: operations manager; доп. сигналы: design, ai; удалёнка
-- Headquarters: USA About Juniper Square Private markets are one of the largest, most complex, and most underserved corners of global finance. Our mission at Juniper Square is to unlock their full potential. We’re the Operations Partner trusted by 2,300+ GPs, unifying technology, data, and fund admini…
+- 🆔 `37c3838229b2478d`  ← вставь в Apply to job, чтобы откликнуться
+- 🔗 https://weworkremotely.com/remote-jobs/think-ahead-project-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-management-and-finance-jobs
+- Почему подходит: совпадение в названии: project manager; удалёнка
+- Headquarters: Phoenix, Arizona AHEAD builds platforms for digital business. By weaving together advances in cloud infrastructure, automation and analytics, and software delivery, we help enterprises deliver on the promise of digital transformation. &nbsp; At&nbsp;AHEAD, we prioritize creating a cult…
 
-## 3. Multimedia Designer в Property Finder 📍 Дубай 💎 2-4 года опыта, Adobe Creative Suite (Photoshop, Illustrator, InDesign,  — @zarubezhom_jobs  ·  36/100
+## 6. Креатор в компанию ENBIO 📍 Формат/Локация: Удаленка - Онлайн Работодатель : Компания ENBIO — бренд бад и витамин, предст — @digital_jobster  ·  26/100
 _telegram_
 
-- 🆔 `f4998e8fc3be987a`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://t.me/zarubezhom_jobs/4507
-- Почему подходит: совпадение в названии: creative; доп. сигналы: дизайн, design, atl, ии
-- Multimedia Designer в Property Finder 📍 Дубай 💎 2-4 года опыта, Adobe Creative Suite (Photoshop, Illustrator, InDesign, Premiere Pro) 🚀 CEO и фаундер — Michael Lahyani, в компании работают русскоязычные ребята 💙 Property Finder — онлайн-платформа для покупки, продажи и аренды недвижимости. Размер ко…
-
-## 4. Creative Strategy Manager — PerformYard  ·  34/100
-_remoteok · US Only_
-
-- 🆔 `0d1f50af1a5c5e7b`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://remoteOK.com/remote-jobs/remote-creative-strategy-manager-performyard-1139035
-- Почему подходит: совпадение в названии: creative; совпадение в описании: production; доп. сигналы: brand, ai
-- Do you love finding the hook that makes a scroll stop? Do you watch other brands' ads to figure out why they work? Want to own creative for a growing SaaS company's paid channels? Read on. PerformYard is a profitable, growth-stage B2B SaaS company transforming how organizations manage and measure em…
-
-## 5. Project Manager — Worley  ·  32/100
-_linkedin · Ташкент, Ташкент, Узбекистан_
-
-- 🆔 `d378562541cbb826`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://uz.linkedin.com/jobs/view/project-manager-at-worley-4503240391
-- Почему подходит: совпадение в названии: project manager; локация: Ташкент
-
-## 6. ⚡️ Technical Проджект менеджер в Леста Задачи: • Ведение крупных инфраструктурных проектов и инициатив по оптимизации оп — @careerstation_pm  ·  30/100
-_telegram_
-
-- 🆔 `7990e348c074e243`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://t.me/careerstation_pm/1690
-- Почему подходит: совпадение в названии: проджект; совпадение в описании: production; доп. сигналы: ии
-- ⚡️ Technical Проджект менеджер в Леста Задачи: • Ведение крупных инфраструктурных проектов и инициатив по оптимизации операционных процессов end-to-end • Управление изменениями корпоративной и игровой инфраструктуры • Координация разноплановых технических команд • Проработка технических решений, упр…
+- 🆔 `41327fdf14486ce3`  ← вставь в Apply to job, чтобы откликнуться
+- 🔗 https://t.me/digital_jobster/6776
+- Почему подходит: совпадение в описании: креатив; доп. сигналы: бренд, контент, ии; удалёнка
+- Креатор в компанию ENBIO 📍 Формат/Локация: Удаленка - Онлайн Работодатель : Компания ENBIO — бренд бад и витамин, представленный в сети « Золотое Яблоко »«Аптека Плюс»,«WB/Ozon». Хочешь создавать контент для бренда, развиваться и зарабатывать? Присоединяйся к нашей команде креаторов! Что нужно делат…
