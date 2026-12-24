@@ -1,47 +1,48 @@
-# Подборка вакансий — 2026-12-23 13:20 UTC
+# Подборка вакансий — 2026-12-24 13:29 UTC
 
-Всего просмотрено: **278**. Новых подходящих: **5**.
+Всего просмотрено: **276**. Новых подходящих: **5**.
 
 > **Как откликнуться:** скопируй `ID` нужной вакансии и запусти workflow
 > **Actions → Apply to job → Run workflow**, вставив ID в поле `job_ids`
 > (можно несколько через запятую). Бот точечно подготовит письмо и
 > адаптированное резюме в папке `applications/`.
 
-## 1. TOPHOUSE ищет Project Manager / Producer Местоположение: Весь мир Формат работы: Удаленно Опубликована: 14 — @wntdpm  ·  58/100
+## 1. 🔥 #вакансия Operations Manager в ChatPlace Операционка и финансы · компании в России и США · ИИ-агенты вместо рутины Про — @rfoundersjobs  ·  36/100
 _telegram_
 
-- 🆔 `177117b666eb82b8`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://t.me/wntdpm/1774
-- Почему подходит: совпадение в названии: producer, project manager; совпадение в описании: продюсер; доп. сигналы: ии; удалёнка
-- TOPHOUSE ищет Project Manager / Producer Местоположение: Весь мир Формат работы: Удаленно Опубликована: 14.12.2026 Требования: • Опыт работы в геймдеве в роли продюсера или product/project менеджера • Наличие подтверждённых релизов в портфолио • Навыки выстраивания процессов и people management • Ув…
+- 🆔 `13f743ef388e5050`  ← вставь в Apply to job, чтобы откликнуться
+- 🔗 https://t.me/rfoundersjobs/849
+- Почему подходит: совпадение в названии: operations manager; доп. сигналы: контент, ии; удалёнка
+- 🔥 #вакансия Operations Manager в ChatPlace Операционка и финансы · компании в России и США · ИИ-агенты вместо рутины Про ребят: • сервис для продвижения в соцсетях и мессенджерах: блогеры, эксперты и предприниматели создают контент и автоматизируют продажи с помощью ИИ и чат-ботов; • официальный пар…
 
-## 2. Продюсер преподавателей (русский язык, биология, химия) онлайн-школы НОО Удаленно Чем предстоит заниматься: • Выстраиват — @razoomjobs  ·  40/100
+## 2. Video Editor — Awe Inspired  ·  30/100
+_remoteok_
+
+- 🆔 `03f30083f55573c8`  ← вставь в Apply to job, чтобы откликнуться
+- 🔗 https://remoteOK.com/remote-jobs/remote-video-editor-awe-inspired-1139436
+- Почему подходит: совпадение в описании: creative; доп. сигналы: campaign, brand, content, ai; удалёнка
+- About the Role Awe Inspired is looking for a full-time, remote video editor based outside the US to help scale our video program as we create more content than ever across the brand. You'll edit everything from organic and paid social to long- and short-form video, PDP content, and Videowise carouse…
+
+## 3. Senior Project Manager (Banking & Software Delivery) в RE Partners 📍 Лондон 💸 100K GBP - 120K GBP в год 💎 7+ лет опыта в — @zarubezhom_jobs  ·  30/100
 _telegram_
 
-- 🆔 `402e8cd9b6a7b2ff`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://t.me/razoomjobs/11092
-- Почему подходит: совпадение в названии: продюсер; доп. сигналы: бренд, контент, ии; удалёнка
-- Продюсер преподавателей (русский язык, биология, химия) онлайн-школы НОО Удаленно Чем предстоит заниматься: • Выстраивать и развивать личный бренд преподавателей через короткоформатный контент; • Писать сценарии для видео: придумывать авторские рубрики, цепляющие хуки и адаптировать актуальные тренд…
+- 🆔 `c34dde46278c95ce`  ← вставь в Apply to job, чтобы откликнуться
+- 🔗 https://t.me/zarubezhom_jobs/4526
+- Почему подходит: совпадение в названии: project manager; совпадение в описании: проджект; доп. сигналы: ии
+- Senior Project Manager (Banking & Software Delivery) в RE Partners 📍 Лондон 💸 100K GBP - 120K GBP в год 💎 7+ лет опыта в управлении проектами, управлении программами, операционной деятельности или на смежной должности в банковской сфере / финансовом секторе 🚀 Фаундеры — Валерия Коган , ex EPAM, Rohd…
 
-## 3. Production Master - Men's Tailoring — OOO Iftihor Kiyim Sanoat  ·  32/100
-_linkedin · Наманганская область, Узбекистан_
+## 4. Renewal Operations Manager — Zoom  ·  28/100
+_weworkremotely · Remote_
 
-- 🆔 `0d8a0a4089be1758`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://uz.linkedin.com/jobs/view/production-master-men-s-tailoring-4503178339
-- Почему подходит: совпадение в названии: production; доп. сигналы: ai; страна: Узбекистан
+- 🆔 `bc2dffa453ff9d03`  ← вставь в Apply to job, чтобы откликнуться
+- 🔗 https://weworkremotely.com/remote-jobs/zoom-renewal-operations-manager?utm_source=rss&utm_medium=feed&utm_campaign=remote-management-and-finance-jobs
+- Почему подходит: совпадение в названии: operations manager; удалёнка
+- Headquarters: Remote (US) What You Can Expect This role is the operational backbone of Zoom’s Renewals function, responsible for transforming how the business forecasts, interprets, and acts on renewal and churn performance across a global, multi-geo post-sales organization. You will partner directl…
 
-## 4. Senior Technical Product Owner / Project Manager (Robotics & Physical AI) Nameless Ventures Зарплата: 35 000 – 40 000 AE — @wntdpm  ·  28/100
+## 5. UGC-креатор / Контент-креатор в компанию ENBIO 📍 Формат/Локация: Удаленка - Онлайн Работодатель: Компания ENBIO — бренд  — @digital_jobster  ·  26/100
 _telegram_
 
-- 🆔 `b9b6cbfc21cba0d0`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://t.me/wntdpm/1776
-- Почему подходит: совпадение в названии: project manager; доп. сигналы: ии, ai
-- Senior Technical Product Owner / Project Manager (Robotics & Physical AI) Nameless Ventures Зарплата: 35 000 – 40 000 AED в месяц + 10% бонус, полный релокационный пакет Местоположение: Дубай, ОАЭ Формат работы: Офис Опубликована: 16.12.2026 Требования: • 7+ лет в Technical Product Management, Proje…
-
-## 5. 📋 Junior Project Manager / WINLINE WINLINE — одна из ведущих букмекерских компаний России, формирующая стандарты индустр — @careerspace  ·  28/100
-_telegram_
-
-- 🆔 `af72222cd89b74f5`  ← вставь в Apply to job, чтобы откликнуться
-- 🔗 https://t.me/careerspace/15851
-- Почему подходит: совпадение в названии: project manager; доп. сигналы: маркетинг, ии
-- 📋 Junior Project Manager / WINLINE WINLINE — одна из ведущих букмекерских компаний России, формирующая стандарты индустрии. Компания создает технологичные продукты для миллионов пользователей, развивает долгосрочные партнерства с ведущими спортивными и киберспортивными организациями и инвестирует в …
+- 🆔 `ce0d70aab479e7ff`  ← вставь в Apply to job, чтобы откликнуться
+- 🔗 https://t.me/digital_jobster/6800
+- Почему подходит: совпадение в описании: креатив; доп. сигналы: бренд, контент, ии; удалёнка
+- UGC-креатор / Контент-креатор в компанию ENBIO 📍 Формат/Локация: Удаленка - Онлайн Работодатель: Компания ENBIO — бренд бад и витамин, представленный в сети « Золотое Яблоко » , «Аптека Плюс»,«WB/Ozon». Ищем креаторов для создания контента и развития бренда. Рассматриваем как опытных авторов, так и …
