@@ -1,4 +1,22 @@
 {
+  "fa4a81f46a6227fe": {
+    "source": "linkedin",
+    "title": "ПРОДЮСЕР КОНТЕНТ-ЗАВОДА",
+    "company": "ARAVIA Professional",
+    "url": "https://uz.linkedin.com/jobs/view/%D0%BF%D1%80%D0%BE%D0%B4%D1%8E%D1%81%D0%B5%D1%80-%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82-%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%D0%B0-at-aravia-professional-4506791330",
+    "description": "",
+    "location": "Амир Темур, Ташкентская область, Узбекистан",
+    "salary": "",
+    "posted": "",
+    "score": 36,
+    "score_reasons": [
+      "совпадение в названии: продюсер",
+      "доп. сигналы: контент",
+      "локация: Ташкент"
+    ],
+    "id": "fa4a81f46a6227fe",
+    "shortlisted_at": "2027-01-01 14:42:36Z"
+  },
   "ebadb6e9fd3d9650": {
     "source": "weworkremotely",
     "title": "Deployment Project Manager",
@@ -5296,23 +5314,6 @@
       "доп. сигналы: бюджет, ии, ai"
     ],
     "id": "fb8cfc8299e56a9a",
-    "shortlisted_at": "2026-10-29 12:31:51Z"
-  },
-  "c6fd1df33c3d42d1": {
-    "source": "telegram",
-    "title": "Проектный менеджер Kcell Местоположение: Алматы Формат работы: Гибрид Опубликована: 28",
-    "company": "@wntdpm",
-    "url": "https://t.me/wntdpm/1535",
-    "description": "Проектный менеджер Kcell Местоположение: Алматы Формат работы: Гибрид Опубликована: 28.10.2026 Требования: • Опыт в проектном менеджменте (корпоративный сектор/enterprise, IT, разработка мобильных приложений, финтех) • Навыки работы с Jira, Confluence, Miro, Project (или аналогами) • Умение анализировать бизнес-требования и декомпозировать задачи • Понимание основ DevOps/SRE (для коммуникации с инженерами) Контакт: Akmaral Omir Пост в LinkedIn",
-    "location": "",
-    "salary": "",
-    "posted": "",
-    "score": 32,
-    "score_reasons": [
-      "совпадение в названии: проектный менеджер",
-      "доп. сигналы: jira, confluence, ии"
-    ],
-    "id": "c6fd1df33c3d42d1",
     "shortlisted_at": "2026-10-29 12:31:51Z"
   }
 }
